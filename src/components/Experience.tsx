@@ -119,13 +119,14 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="sm:px-16 px-6 sm:py-16 py-10 max-w-7xl mx-auto relative z-0 overflow-hidden"
+      className="sm:px-16 px-8 sm:py-16 py-10 max-w-7xl mx-auto relative z-0 overflow-hidden"
     >
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8 }}
+        className="px-2"
       >
         <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
           What I have done so far

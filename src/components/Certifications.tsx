@@ -115,7 +115,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="sm:px-16 px-6 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
+      className="sm:px-16 px-8 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
     >
       {/* Certifications Header */}
       <motion.div
@@ -123,15 +123,16 @@ export default function Certifications() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8 }}
+        className="px-2"
       >
         <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
-          Verified Credentials
+          Professional Credentials
         </p>
         <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
           Certifications<span className="text-accent">.</span>
         </h2>
         <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
-          A catalog of industry-recognized professional certifications, cloud architecture builders, and specialized digital forensics credentials.
+          Industry-recognized professional certifications, cloud architecture credentials, and specialized digital forensics training.
         </p>
       </motion.div>
 
@@ -238,21 +239,22 @@ export default function Certifications() {
       </div>
 
       {/* NEW: Achievements & Honors Section - Beautifully Separated */}
-      <div className="mt-28">
+      <div className="mt-32">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8 }}
+          className="px-2"
         >
           <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
-            Academic & Leadership Distinctions
+            Academic &amp; Leadership Distinctions
           </p>
           <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
-            Achievements & Honors<span className="text-accent">.</span>
+            Achievements &amp; Honors<span className="text-accent">.</span>
           </h2>
           <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
-            Recognitions of excellence and leadership within academic departments and specialized learning cohorts.
+            Recognitions of excellence and leadership within academic and cybersecurity programs.
           </p>
         </motion.div>
 

@@ -272,7 +272,7 @@ a {
   height: 100% !important;
   background-color: #151030 !important; /* bg-tertiary */
   border-radius: 1rem !important; /* rounded-2xl */
-  padding: 2.25rem 2.25rem 2.5rem 2.25rem !important; /* Generous 36px/40px padding to guarantee absolute spacing from edges */
+  padding: 2.5rem 2.5rem 2.75rem 2.5rem !important; /* 40px/44px padding for comfortable spacing from edges */
   box-sizing: border-box !important;
 }
 

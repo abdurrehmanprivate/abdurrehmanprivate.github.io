@@ -147,7 +147,7 @@ export default function SemesterProjects() {
       </nav>
 
       {/* Hero Section */}
-      <section className="sm:px-16 px-6 pt-16 pb-8 max-w-7xl mx-auto text-center relative z-10">
+      <section className="sm:px-16 px-8 pt-16 pb-8 max-w-7xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -166,7 +166,7 @@ export default function SemesterProjects() {
       </section>
 
       {/* Grid Container */}
-      <section className="sm:px-16 px-6 pb-20 max-w-7xl mx-auto relative z-10">
+      <section className="sm:px-16 px-8 pb-20 max-w-7xl mx-auto relative z-10">
         <div className="flex flex-wrap justify-center gap-8 mt-12">
           {academicProjects.map((project, index) => (
             <div key={project.title} className="xs:w-[380px] sm:w-[360px] md:w-[380px] w-full shrink-0">
@@ -276,7 +276,7 @@ export default function SemesterProjects() {
       {/* Footer */}
       <footer className="text-center py-10 border-t border-white/5 relative z-10">
         <p className="text-secondary text-sm opacity-60">
-          &copy; 2026 Abdur Rehman. Verified FAST-NUCES Cyber Security Portfolio.
+          &copy; 2026 Abdur Rehman. All rights reserved.
         </p>
       </footer>
     </main>
