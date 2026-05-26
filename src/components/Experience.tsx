@@ -120,9 +120,8 @@ export default function Experience() {
     <section id="experience" className="custom-section-padding">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
@@ -135,7 +134,7 @@ export default function Experience() {
         </motion.div>
 
         <div className="mt-10 flex flex-col">
-          <VerticalTimeline lineColor="transparent">
+          <VerticalTimeline lineColor="transparent" animate={false}>
             {experiences.map((experience, index) => (
               <ExperienceCard key={`experience-${index}`} experience={experience} />
             ))}

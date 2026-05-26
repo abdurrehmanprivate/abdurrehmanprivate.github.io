@@ -69,10 +69,9 @@ function ProjectCard({
   return (
     <motion.div
       className="h-full"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.6, delay: index * 0.2 }}
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: index * 0.15 }}
     >
       <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
         <div
@@ -154,9 +153,8 @@ export default function Projects() {
     <section id="projects" className="custom-section-padding">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">

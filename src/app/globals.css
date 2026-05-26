@@ -581,7 +581,6 @@ a {
    ═══════════════════════════════════════════════════════════ */
 
 .grid-equal-heights {
-  grid-auto-rows: 1fr; /* Force all rows to be equal */
   align-items: stretch !important;
 }
 

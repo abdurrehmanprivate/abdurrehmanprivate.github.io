@@ -176,10 +176,9 @@ export default function SemesterProjects() {
             {academicProjects.map((project, index) => (
               <motion.div
                 key={project.title}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
                 className="h-full"
               >
                 <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
