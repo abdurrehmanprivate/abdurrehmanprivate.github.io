@@ -164,11 +164,11 @@ export default function Certifications() {
                     }}
                   />
 
-                  {/* Content Area - Fixed padding (p-8) and height (min-h-[440px]) to prevent clipping */}
-                  <div className="relative bg-tertiary rounded-2xl p-8 min-h-[440px] flex flex-col justify-between h-full">
+                  {/* Content Area - Static Classes to Bypass JIT limits */}
+                  <div className="custom-card-container cert-project-card">
                     <div>
                       {/* Header */}
-                      <div className="flex items-start justify-between mb-5">
+                      <div className="flex items-start justify-between">
                         <div className="flex items-center gap-3">
                           <span className="text-3xl">{cert.icon}</span>
                           <span
@@ -188,23 +188,23 @@ export default function Certifications() {
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-white text-[20px] font-bold mt-2 leading-snug">
+                      <h3 className="custom-card-title">
                         {cert.title}
                       </h3>
 
                       {/* Details */}
-                      <p className="text-secondary text-[13px] leading-[22px] mt-4">
+                      <p className="custom-card-description">
                         {cert.details}
                       </p>
                     </div>
 
-                    <div className="mt-6">
-                      {/* Tags - Kept perfectly clear of boundaries */}
-                      <div className="flex flex-wrap gap-2 mb-4 pt-4 border-t border-white/5">
+                    <div>
+                      {/* Tags - Static custom container */}
+                      <div className="custom-tags-container">
                         {cert.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-1 rounded-md text-[10px] font-medium tracking-wide transition-all"
+                            className="custom-tag-badge"
                             style={{
                               background: `${cert.accentColor}10`,
                               color: cert.accentColor,
@@ -280,11 +280,11 @@ export default function Certifications() {
                       }}
                     />
 
-                    {/* Content Box */}
-                    <div className="relative bg-tertiary rounded-2xl p-8 min-h-[260px] flex flex-col justify-between">
+                    {/* Content Box - Static Classes to Bypass JIT limits */}
+                    <div className="custom-card-container">
                       <div>
                         {/* Header */}
-                        <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-start justify-between">
                           <div className="flex items-center gap-3">
                             <span className="text-4xl">{ach.icon}</span>
                             <span
@@ -304,12 +304,12 @@ export default function Certifications() {
                         </div>
 
                         {/* Title */}
-                        <h3 className="text-white text-[22px] font-bold mt-2">
+                        <h3 className="custom-card-title">
                           {ach.title}
                         </h3>
 
                         {/* Details */}
-                        <p className="text-secondary text-[14px] leading-[24px] mt-3">
+                        <p className="custom-card-description">
                           {ach.details}
                         </p>
                       </div>

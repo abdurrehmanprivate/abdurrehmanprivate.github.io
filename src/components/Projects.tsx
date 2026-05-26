@@ -90,12 +90,12 @@ function ProjectCard({
               }}
             />
 
-            {/* Card Content */}
-            <div className="relative bg-tertiary rounded-2xl p-8 min-h-[440px] flex flex-col justify-between h-full">
+            {/* Card Content Area - Static Classes to Bypass JIT limits */}
+            <div className="custom-card-container main-project-card">
               {/* Header */}
-              <div className="flex items-start justify-between mb-6">
+              <div className="flex items-start justify-between">
                 <div>
-                  <div className="flex items-center gap-3 mb-2">
+                  <div className="flex items-center gap-3">
                     <span className="text-3xl">{project.icon}</span>
                     <div
                       className="px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase"
@@ -108,7 +108,7 @@ function ProjectCard({
                       {project.subtitle}
                     </div>
                   </div>
-                  <h3 className="text-white text-[24px] font-bold mt-2">
+                  <h3 className="custom-card-title">
                     {project.title}
                   </h3>
                 </div>
@@ -123,16 +123,16 @@ function ProjectCard({
               </div>
 
               {/* Description */}
-              <p className="text-secondary text-[14px] leading-[24px] flex-grow mb-6">
+              <p className="custom-card-description">
                 {project.description}
               </p>
 
               {/* Tech Tags */}
-              <div className="flex flex-wrap gap-2 mt-auto pt-5 border-t border-white/5">
+              <div className="custom-tags-container">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all duration-300 hover:scale-105"
+                    className="custom-tag-badge"
                     style={{
                       background: `${project.accentColor}10`,
                       color: project.accentColor,

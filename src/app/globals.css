@@ -260,3 +260,114 @@ a {
 ::-webkit-scrollbar-thumb:hover {
   background: #5eead4;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   PORTFOLIO PREMIUM CARD STYLES (IMMUNE TO JIT BUGS)
+   ═══════════════════════════════════════════════════════════ */
+
+.custom-card-container {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  background-color: #151030 !important; /* bg-tertiary */
+  border-radius: 1rem !important; /* rounded-2xl */
+  padding: 2.25rem 2.25rem 2.5rem 2.25rem !important; /* Generous 36px/40px padding to guarantee absolute spacing from edges */
+  box-sizing: border-box !important;
+}
+
+/* Specific min-heights for different sections to allow uniform layout without overflow */
+.main-project-card {
+  min-height: 480px !important;
+}
+
+.cert-project-card {
+  min-height: 450px !important;
+}
+
+.semester-project-card {
+  min-height: 520px !important;
+}
+
+.custom-card-header {
+  margin-bottom: 1.5rem !important;
+}
+
+.custom-card-title {
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 1.35rem !important;
+  line-height: 1.8rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.custom-card-subtitle {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 1rem !important;
+}
+
+.custom-card-tagline {
+  font-size: 0.85rem !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  color: #f3f3f3 !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+  line-height: 1.4rem !important;
+}
+
+.custom-card-description {
+  font-size: 0.875rem !important;
+  line-height: 1.55rem !important;
+  color: #aaa6c3 !important; /* secondary */
+  margin-bottom: 1.5rem !important;
+  flex-grow: 1 !important;
+}
+
+.custom-metrics-box {
+  margin-bottom: 1.25rem !important;
+  padding: 1.25rem !important;
+  border-radius: 0.5rem !important;
+  background-color: rgba(16, 13, 37, 0.6) !important; /* bg-black-100 */
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.custom-metrics-title {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1rem !important;
+  text-transform: uppercase !important;
+  color: #5eead4 !important; /* accent */
+  margin-bottom: 0.5rem !important;
+}
+
+.custom-metrics-content {
+  font-size: 0.8rem !important;
+  line-height: 1.35rem !important;
+  color: #aaa6c3 !important;
+}
+
+.custom-tags-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin-top: auto !important;
+  padding-top: 1.25rem !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.custom-tag-badge {
+  padding: 0.35rem 0.65rem !important;
+  border-radius: 0.375rem !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.025em !important;
+  transition: all 0.3s ease !important;
+}
+
+.custom-tag-badge:hover {
+  transform: scale(1.05) !important;
+}
+

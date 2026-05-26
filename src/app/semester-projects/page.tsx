@@ -192,11 +192,11 @@ export default function SemesterProjects() {
                       }}
                     />
 
-                    {/* Content Area */}
-                    <div className="relative bg-tertiary rounded-2xl p-8 min-h-[500px] flex flex-col justify-between h-full">
+                    {/* Content Area - Static Classes to Bypass JIT limits */}
+                    <div className="custom-card-container semester-project-card">
                       <div>
                         {/* Header */}
-                        <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-start justify-between">
                           <div className="flex items-center gap-3">
                             <span className="text-3xl">{project.icon}</span>
                             <span
@@ -216,43 +216,43 @@ export default function SemesterProjects() {
                         </div>
 
                         {/* Title and Course */}
-                        <h3 className="text-white text-[22px] font-bold mt-2">
+                        <h3 className="custom-card-title">
                           {project.title}
                         </h3>
-                        <p className="text-[12px] text-secondary font-medium tracking-wide mt-1" style={{ color: `${project.accentColor}cc` }}>
+                        <p className="custom-card-subtitle" style={{ color: `${project.accentColor}cc` }}>
                           {project.course}
                         </p>
 
                         {/* Tagline */}
-                        <p className="text-[13px] text-white-100 font-semibold italic mt-3 leading-relaxed">
+                        <p className="custom-card-tagline">
                           &ldquo;{project.tagline}&rdquo;
                         </p>
 
                         {/* Description */}
-                        <p className="text-secondary text-[13px] leading-[22px] mt-3">
+                        <p className="custom-card-description">
                           {project.description}
                         </p>
                       </div>
 
-                      <div className="mt-6">
-                        {/* Metrics Block */}
+                      <div>
+                        {/* Metrics Block - Static Styles */}
                         {project.metrics && (
-                          <div className="mb-4 p-3 rounded-lg bg-black-100/50 border border-white/5">
-                            <p className="text-[10px] uppercase text-accent font-semibold tracking-wider mb-1">
+                          <div className="custom-metrics-box">
+                            <p className="custom-metrics-title">
                               Metrics & Outcomes
                             </p>
-                            <p className="text-[12px] text-secondary leading-relaxed">
+                            <p className="custom-metrics-content">
                               {project.metrics}
                             </p>
                           </div>
                         )}
 
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        {/* Tags - Static custom container */}
+                        <div className="custom-tags-container">
                           {project.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="px-2.5 py-1 rounded-md text-[10px] font-medium tracking-wide transition-transform hover:scale-105"
+                              className="custom-tag-badge"
                               style={{
                                 background: `${project.accentColor}10`,
                                 color: project.accentColor,
