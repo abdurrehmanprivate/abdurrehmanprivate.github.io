@@ -55,7 +55,7 @@ const certifications: Certification[] = [
   },
   {
     title: "x86-64 Assembly (Architecture 1001) & WinDbg (Debuggers 1011)",
-    issuer: "OpenSecurityTraining / IBM",
+    issuer: "OpenSecurityTraining2",
     date: "2025",
     details: "Completed rigorous coursework in low-level CPU architectures, assembly programming, stack/heap analysis, software debugging, and reverse engineering using WinDbg.",
     tags: ["x86-64 Assembly", "WinDbg", "Reverse Engineering", "Low-Level Analysis"],
@@ -83,8 +83,8 @@ const certifications: Certification[] = [
   {
     title: "Dean's Honor List",
     issuer: "FAST-NUCES Islamabad",
-    date: "2024 - 2025",
-    details: "Academic recognition awarded by the Department of Cyber Security at FAST-NUCES Islamabad for outstanding GPA performance during semesters.",
+    date: "Spring 2025",
+    details: "Academic recognition awarded by the Department of Cyber Security at FAST-NUCES Islamabad for outstanding GPA performance (CGPA: 3.13).",
     tags: ["Academic Excellence", "FAST-NUCES", "Cyber Security"],
     accentColor: "#22c55e",
     icon: "🏅",

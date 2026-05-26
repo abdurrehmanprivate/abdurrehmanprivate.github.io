@@ -22,15 +22,16 @@ interface ExperienceData {
 
 const experiences: ExperienceData[] = [
   {
-    title: "Cybersecurity Intern",
+    title: "Cybersecurity Intern (SecOps Domain)",
     company: "SNSKIES",
     date: "Jul 2025 – Sep 2025",
     iconBg: "#14b8a6",
     iconLetter: "S",
     points: [
-      "Provided critical engineering support for the SOCentriq platform, utilizing Llama 3.1 for unstructured data processing and adaptive threat response.",
-      "Deployed the architecture across 5 remote VMs provided by the company.",
-      "Gained hands-on expertise in enterprise networking and digital forensics workflows.",
+      "Monitored enterprise network operations and performed real-time analysis of security events across hybrid-cloud environments using SIEM tooling, contributing directly to L1 SOC workflows.",
+      "Contributed to SOCentriq development, integrating distributed network components and optimizing Logstash data ingestion pipelines to support real-time threat detection and alert correlation.",
+      "Gained hands-on SOC experience in alert triage, log monitoring, and incident documentation across Linux and Windows environments, aligning with SOC operational standards.",
+      "Supported vulnerability scanning activities and tracked remediation statuses across monitored enterprise infrastructure.",
     ],
   },
   {
@@ -40,8 +41,9 @@ const experiences: ExperienceData[] = [
     iconBg: "#915EFF",
     iconLetter: "I",
     points: [
-      "Developed custom Python-based offensive security tools for automated vulnerability assessments.",
-      "Executed intensive penetration testing across client environments, identifying critical weaknesses and architecting mitigation strategies.",
+      "Performed penetration testing across multiple client network environments, identifying critical vulnerabilities in firewall rules, network configurations, and access controls — providing firsthand knowledge of attacker techniques relevant to SOC detection.",
+      "Developed Python-based tools for automated vulnerability assessment and network reconnaissance, improving speed and accuracy of threat identification.",
+      "Documented findings and collaborated with security teams on network-level mitigation strategies, developing skills in structured incident reporting and remediation tracking.",
     ],
   },
   {
@@ -51,8 +53,9 @@ const experiences: ExperienceData[] = [
     iconBg: "#E6DEDD",
     iconLetter: "F",
     points: [
-      "Directed technical lab infrastructure for Ethical Hacking, Network Security, and Computer Networks.",
-      "Orchestrated real-world security simulations and managed network uptime for cohorts of 50+ students.",
+      "Delivered technical lab sessions on TCP/IP, OSI model, VLANs, routing protocols, and network troubleshooting for 50+ students per cohort — reinforcing deep practical knowledge in network infrastructure.",
+      "Demonstrated real-world security scenarios including firewall rules, ACL implementation, and traffic analysis using live virtualization environments.",
+      "Managed lab infrastructure uptime, diagnosing and resolving connectivity, performance, and configuration issues across Windows and Linux systems.",
     ],
   },
 ];

@@ -22,8 +22,8 @@ const projects: ProjectData[] = [
     title: "SOCentriq",
     subtitle: "Agentic AI SOC",
     description:
-      "Architected an autonomous threat reasoning framework using a local Llama 3.1 model to extract STIX 2.1 IOCs. Engineered real-time telemetry pipelines via Wazuh, Logstash, and PostgreSQL, maintaining a sub-5-minute MTTD over a Fortinet VPN hybrid-cloud.",
-    tags: ["Llama 3.1", "Wazuh", "Logstash", "PostgreSQL", "STIX 2.1", "Fortinet"],
+      "Architected a distributed hybrid-cloud SOC running Wazuh SIEM, MISP, Zeek, and LLaMA 3.1. Developed an 8-layer Logstash pipeline that ingests real-time network telemetry, expanding raw event fields from ~15 to 160+ enriched attributes including GeoIP and STIX 2.1 IOCs, achieving a sub-5-minute MTTD.",
+    tags: ["LLaMA 3.1", "Wazuh SIEM", "Logstash", "MISP", "Zeek", "STIX 2.1"],
     accentColor: "#5eead4",
     icon: "🛡️",
   },
@@ -31,17 +31,17 @@ const projects: ProjectData[] = [
     title: "Automation Bliss",
     subtitle: "SOAR Platform",
     description:
-      "Developed a custom SOAR platform integrating Shuffle with TheHive. Slashed MTTR by automating incident response workflows, MISP threat intelligence lookups, and containment scripts.",
-    tags: ["Shuffle", "TheHive", "MISP", "SOAR", "Incident Response"],
+      "Developed a custom SOAR platform integrating Shuffle with TheHive to automate incident response workflows. Configured Python automation scripts for alert enrichment, MISP threat intelligence lookups, and automated threat containment, significantly reducing MTTR for SOC tasks.",
+    tags: ["Shuffle SOAR", "TheHive", "MISP", "Python", "Incident Response"],
     accentColor: "#915EFF",
     icon: "⚡",
   },
   {
     title: "SIEM Stack Deployment",
-    subtitle: "Digital Forensics Infrastructure",
+    subtitle: "Security Monitoring & Compliance",
     description:
-      "Deployed a full-scale Wazuh SIEM and PostgreSQL-backed evidence tracking system to ensure rigorous chain of custody for digital forensic investigations.",
-    tags: ["Wazuh", "PostgreSQL", "SIEM", "Digital Forensics", "Chain of Custody"],
+      "Deployed a full-scale Wazuh SIEM solution with Logstash integration for centralized log monitoring across hybrid infrastructure. Configured custom detection rules and dashboards, alongside a PostgreSQL-backed evidence tracking system with strict firewall and ACL controls.",
+    tags: ["Wazuh SIEM", "Logstash", "PostgreSQL", "Custom Rules", "Compliance"],
     accentColor: "#14b8a6",
     icon: "🔍",
   },
