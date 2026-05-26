@@ -296,7 +296,7 @@ a {
 
 @media (min-width: 768px) {
   .custom-card-container {
-    padding: 2.5rem 2.5rem 2.75rem 2.5rem !important; /* 40px/44px on desktop */
+    padding: 2.25rem 2rem 2.5rem 2rem !important; /* 32px horizontal padding for wide cards / tag spacing */
   }
 }
 
@@ -424,16 +424,16 @@ a {
 .custom-section-padding {
   padding-left: 2rem !important; /* Mobile safe breathing margin */
   padding-right: 2rem !important;
-  padding-top: 4rem !important;
-  padding-bottom: 4rem !important;
+  padding-top: 2rem !important; /* Reduced vertical padding to prevent blank voids */
+  padding-bottom: 2rem !important;
 }
 
 @media (min-width: 640px) {
   .custom-section-padding {
     padding-left: 4rem !important; /* sm:px-16 */
     padding-right: 4rem !important;
-    padding-top: 5rem !important;
-    padding-bottom: 5rem !important;
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
   }
 }
 
@@ -498,5 +498,22 @@ a {
   transform: scale(1.05) !important;
   border-color: rgba(94, 234, 212, 0.6) !important;
   background-color: rgba(94, 234, 212, 0.08) !important;
+}
+
+/* Equal card heights helper to force explicit height syncing */
+.grid-equal-heights {
+  display: grid !important;
+  grid-auto-rows: 1fr !important;
+}
+
+/* Static fully styled centered paragraph constraint to bypass JIT compilation drop */
+.custom-paragraph-center {
+  max-width: 48rem !important; /* 768px / max-w-3xl equivalent */
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+  line-height: 1.875rem !important; /* 30px */
+  font-size: 15px !important;
+  color: #aaa6c3 !important;
 }
 

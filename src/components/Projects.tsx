@@ -72,7 +72,7 @@ function ProjectCard({
         className="w-full h-full flex"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
+        viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.6, delay: index * 0.2 }}
       >
         <Tilt options={defaultTiltOptions} className="w-full h-full flex">
@@ -164,7 +164,7 @@ export default function Projects() {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.8 }}
         className="px-2"
       >
@@ -181,7 +181,7 @@ export default function Projects() {
         </p>
       </motion.div>
 
-      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full">
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full grid-equal-heights">
         {projects.map((project, index) => (
           <ProjectCard key={project.title} project={project} index={index} />
         ))}

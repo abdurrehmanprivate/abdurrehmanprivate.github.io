@@ -113,15 +113,16 @@ const defaultTiltOptions = {
 
 export default function Certifications() {
   return (
-    <section
-      id="certifications"
-      className="custom-section-padding max-w-7xl mx-auto relative z-0"
-    >
+    <>
+      <section
+        id="certifications"
+        className="custom-section-padding max-w-7xl mx-auto relative z-0"
+      >
       {/* Certifications Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.8 }}
         className="px-2"
       >
@@ -137,7 +138,7 @@ export default function Certifications() {
       </motion.div>
 
       {/* Certifications Grid */}
-      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full">
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full grid-equal-heights">
         {certifications.map((cert, index) => (
           <div
             key={cert.title}
@@ -147,7 +148,7 @@ export default function Certifications() {
               className="w-full h-full flex"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
             >
               <Tilt options={defaultTiltOptions} className="w-full h-full flex">
@@ -237,13 +238,17 @@ export default function Certifications() {
           </div>
         ))}
       </div>
+    </section>
 
-      {/* NEW: Achievements & Honors Section - Beautifully Separated */}
-      <div className="mt-32">
+      {/* Standalone Achievements & Honors Section with separate viewport context */}
+      <section
+        id="achievements"
+        className="custom-section-padding max-w-7xl mx-auto relative z-0 mt-10"
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.8 }}
           className="px-2"
         >
@@ -258,13 +263,13 @@ export default function Certifications() {
           </p>
         </motion.div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 justify-items-center max-w-4xl mx-auto w-full">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 justify-items-center max-w-4xl mx-auto w-full grid-equal-heights">
           {achievements.map((ach, index) => (
             <div key={ach.title} className="w-full max-w-[480px] h-full flex">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 className="w-full h-full flex"
               >
@@ -340,7 +345,7 @@ export default function Certifications() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
