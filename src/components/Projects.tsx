@@ -5,7 +5,7 @@ import { Tilt } from "react-tilt";
 import Link from "next/link";
 
 /* ═══════════════════════════════════════════════════════════
-   PROJECT DATA — IMMUTABLE FACTS ONLY
+   PROJECT DATA
    ═══════════════════════════════════════════════════════════ */
 
 interface ProjectData {
@@ -67,134 +67,126 @@ function ProjectCard({
   index: number;
 }) {
   return (
-    <div className="w-full max-w-[360px] h-full flex">
-      <motion.div
-        className="w-full h-full flex"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.6, delay: index * 0.2 }}
-      >
-        <Tilt options={defaultTiltOptions} className="w-full h-full flex">
+    <motion.div
+      className="h-full"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.6, delay: index * 0.2 }}
+    >
+      <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
+        <div
+          className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
+          style={{
+            background: `linear-gradient(135deg, ${project.accentColor}20, transparent 50%, ${project.accentColor}10)`,
+          }}
+        >
+          {/* Hover glow border */}
           <div
-            className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
+            className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
             style={{
-              background: `linear-gradient(135deg, ${project.accentColor}20, transparent 50%, ${project.accentColor}10)`,
+              background: `linear-gradient(135deg, ${project.accentColor}40, transparent 40%, transparent 60%, ${project.accentColor}30)`,
             }}
-          >
-            {/* Hover glow border */}
-            <div
-              className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{
-                background: `linear-gradient(135deg, ${project.accentColor}40, transparent 40%, transparent 60%, ${project.accentColor}30)`,
-              }}
-            />
+          />
 
-            {/* Card Content Area - Static Classes to Bypass JIT limits */}
-            <div className="custom-card-container main-project-card w-full h-full">
-              {/* Header */}
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl">{project.icon}</span>
-                    <div
-                      className="px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase"
-                      style={{
-                        background: `${project.accentColor}15`,
-                        color: project.accentColor,
-                        border: `1px solid ${project.accentColor}30`,
-                      }}
-                    >
-                      {project.subtitle}
-                    </div>
-                  </div>
-                  <h3 className="custom-card-title">
-                    {project.title}
-                  </h3>
-                </div>
-
-                {/* Card Number */}
-                <span
-                  className="text-[48px] font-black opacity-10 leading-none"
-                  style={{ color: project.accentColor }}
-                >
-                  0{index + 1}
-                </span>
-              </div>
-
-              {/* Description */}
-              <p className="custom-card-description">
-                {project.description}
-              </p>
-
-              {/* Tech Tags */}
-              <div className="custom-tags-container">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="custom-tag-badge"
+          {/* Card Content */}
+          <div className="custom-card-container main-project-card w-full">
+            {/* Header */}
+            <div className="flex items-start justify-between">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{project.icon}</span>
+                  <div
+                    className="px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase"
                     style={{
-                      background: `${project.accentColor}10`,
+                      background: `${project.accentColor}15`,
                       color: project.accentColor,
-                      border: `1px solid ${project.accentColor}15`,
+                      border: `1px solid ${project.accentColor}30`,
                     }}
                   >
-                    {tag}
-                  </span>
-                ))}
+                    {project.subtitle}
+                  </div>
+                </div>
+                <h3 className="custom-card-title">{project.title}</h3>
               </div>
+
+              {/* Card Number */}
+              <span
+                className="text-[48px] font-black opacity-10 leading-none"
+                style={{ color: project.accentColor }}
+              >
+                0{index + 1}
+              </span>
+            </div>
+
+            {/* Description */}
+            <p className="custom-card-description">{project.description}</p>
+
+            {/* Tech Tags */}
+            <div className="custom-tags-container">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="custom-tag-badge"
+                  style={{
+                    background: `${project.accentColor}10`,
+                    color: project.accentColor,
+                    border: `1px solid ${project.accentColor}15`,
+                  }}
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
-        </Tilt>
-      </motion.div>
-    </div>
+        </div>
+      </Tilt>
+    </motion.div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   PROJECTS SECTION — Reference-aligned wrapper
+   PROJECTS SECTION
    ═══════════════════════════════════════════════════════════ */
 
 export default function Projects() {
   return (
-    <section
-      id="projects"
-      className="custom-section-padding max-w-7xl mx-auto relative z-0"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.8 }}
-        className="px-2"
-      >
-        <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
-          My work
-        </p>
-        <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
-          Projects<span className="text-accent">.</span>
-        </h2>
-        <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
-          Each project represents a real-world challenge in cybersecurity
-          operations — from building autonomous threat reasoning systems to
-          deploying enterprise SIEM infrastructure.
-        </p>
-      </motion.div>
-
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full grid-equal-heights">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} />
-        ))}
-      </div>
-
-      <div className="mt-16 flex justify-center">
-        <Link
-          href="/semester-projects"
-          className="custom-cta-button shadow-lg"
+    <section id="projects" className="custom-section-padding">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.8 }}
         >
-          <span>Explore Academic & Coursework Projects</span>
-          <span className="text-[16px]">→</span>
-        </Link>
+          <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
+            My work
+          </p>
+          <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
+            Projects<span className="text-accent">.</span>
+          </h2>
+          <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
+            Each project represents a real-world challenge in cybersecurity
+            operations — from building autonomous threat reasoning systems to
+            deploying enterprise SIEM infrastructure.
+          </p>
+        </motion.div>
+
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 w-full grid-equal-heights">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.title} project={project} index={index} />
+          ))}
+        </div>
+
+        <div className="mt-16 flex justify-center">
+          <Link
+            href="/semester-projects"
+            className="custom-cta-button shadow-lg"
+          >
+            <span>Explore Academic &amp; Coursework Projects</span>
+            <span className="text-[16px]">→</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

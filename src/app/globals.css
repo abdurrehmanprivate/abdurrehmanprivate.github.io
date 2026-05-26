@@ -221,12 +221,12 @@ a {
   border: 1px solid rgba(94, 234, 212, 0.08) !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
   border-radius: 12px !important;
-  padding: 1.5rem !important;
+  padding: 1.75rem 1.5rem !important;
 }
 
 @media (min-width: 640px) {
   .vertical-timeline-element-content {
-    padding: 2rem 2rem !important;
+    padding: 2rem 2.25rem !important;
   }
 }
 
@@ -268,7 +268,99 @@ a {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   PORTFOLIO PREMIUM CARD STYLES (IMMUNE TO JIT BUGS)
+   SECTION LAYOUT — The correct approach:
+   Sections are full-width, padding creates inset.
+   max-w-7xl is applied INSIDE as a centered content wrapper.
+   ═══════════════════════════════════════════════════════════ */
+
+/* 
+  Section wrapper: provides vertical breathing room.
+  Content inside must use .section-inner for horizontal centering.
+*/
+.section-wrapper {
+  width: 100%;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  position: relative;
+  z-index: 0;
+}
+
+/*
+  Inner content container: centered, max-width, with proper horizontal padding.
+  This is what every section's content lives inside.
+*/
+.section-inner {
+  max-width: 80rem; /* 1280px / max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;  /* 24px — comfortable mobile */
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-inner {
+    padding-left: 3rem;   /* 48px — sm */
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-inner {
+    padding-left: 4rem;   /* 64px — md */
+    padding-right: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-inner {
+    padding-left: 5rem;   /* 80px — lg */
+    padding-right: 5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-inner {
+    padding-left: 6rem;   /* 96px — xl, but since we have max-w the centering does the rest */
+    padding-right: 6rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LEGACY SUPPORT — Keep custom-section-padding working but fix it
+   ═══════════════════════════════════════════════════════════ */
+
+.custom-section-padding {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 640px) {
+  .custom-section-padding {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .custom-section-padding {
+    padding-left: 4rem !important;
+    padding-right: 4rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .custom-section-padding {
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PORTFOLIO PREMIUM CARD STYLES
    ═══════════════════════════════════════════════════════════ */
 
 .custom-card-container {
@@ -276,12 +368,10 @@ a {
   flex-direction: column !important;
   justify-content: space-between !important;
   height: 100% !important;
-  background-color: #151030 !important; /* bg-tertiary */
-  border-radius: 1rem !important; /* rounded-2xl */
+  background-color: #151030 !important;
+  border-radius: 1rem !important;
   box-sizing: border-box !important;
-  
-  /* Responsive padding for comfortable spacing */
-  padding: 1.5rem !important; /* 24px on very small mobile */
+  padding: 1.75rem 1.5rem !important;
   user-select: text !important;
   -webkit-user-select: text !important;
   -moz-user-select: text !important;
@@ -290,17 +380,17 @@ a {
 
 @media (min-width: 450px) {
   .custom-card-container {
-    padding: 2rem !important; /* 32px on larger mobile/tablets */
+    padding: 2rem !important;
   }
 }
 
 @media (min-width: 768px) {
   .custom-card-container {
-    padding: 2.25rem 2rem 2.5rem 2rem !important; /* 32px horizontal padding for wide cards / tag spacing */
+    padding: 2rem 2.25rem !important;
   }
 }
 
-/* Force selection and interaction inside our custom cards */
+/* Force text selection inside custom cards */
 .custom-card-container * {
   user-select: text !important;
   -webkit-user-select: text !important;
@@ -308,31 +398,39 @@ a {
   -ms-user-select: text !important;
 }
 
-/* Ensure links and interactive elements inside cards are always clickable */
+/* Ensure links and buttons inside cards are always clickable */
 .custom-card-container a,
 .custom-card-container button {
   position: relative !important;
   z-index: 20 !important;
   pointer-events: auto !important;
+  cursor: pointer !important;
 }
 
-/* Glare overlays must allow pointer events to pass through so content can be selected and clicked */
+/* The tilt glare MUST NOT intercept pointer events */
 .js-tilt-glare,
 .js-tilt-glare-inner {
   pointer-events: none !important;
+  user-select: none !important;
 }
 
-/* Specific min-heights for different sections to allow uniform layout without overflow */
+/* The Tilt root wrapper should not block interaction on children */
+[data-tilt],
+.react-tilt {
+  transform-style: preserve-3d;
+}
+
+/* Specific min-heights per card type */
 .main-project-card {
-  min-height: 480px !important;
+  min-height: 460px !important;
 }
 
 .cert-project-card {
-  min-height: 450px !important;
+  min-height: 430px !important;
 }
 
 .semester-project-card {
-  min-height: 520px !important;
+  min-height: 500px !important;
 }
 
 .custom-card-header {
@@ -342,16 +440,16 @@ a {
 .custom-card-title {
   margin-top: 0.75rem !important;
   margin-bottom: 0.5rem !important;
-  font-size: 1.35rem !important;
-  line-height: 1.8rem !important;
+  font-size: 1.3rem !important;
+  line-height: 1.75rem !important;
   font-weight: 700 !important;
   color: #ffffff !important;
 }
 
 .custom-card-subtitle {
-  font-size: 0.85rem !important;
+  font-size: 0.82rem !important;
   font-weight: 600 !important;
-  margin-bottom: 1rem !important;
+  margin-bottom: 0.875rem !important;
 }
 
 .custom-card-tagline {
@@ -359,33 +457,33 @@ a {
   font-style: italic !important;
   font-weight: 600 !important;
   color: #f3f3f3 !important;
-  margin-top: 0.75rem !important;
-  margin-bottom: 0.75rem !important;
+  margin-top: 0.625rem !important;
+  margin-bottom: 0.625rem !important;
   line-height: 1.4rem !important;
 }
 
 .custom-card-description {
   font-size: 0.875rem !important;
   line-height: 1.55rem !important;
-  color: #aaa6c3 !important; /* secondary */
-  margin-bottom: 1.5rem !important;
+  color: #aaa6c3 !important;
+  margin-bottom: 1.25rem !important;
   flex-grow: 1 !important;
 }
 
 .custom-metrics-box {
   margin-bottom: 1.25rem !important;
-  padding: 1.25rem !important;
+  padding: 1rem 1.25rem !important;
   border-radius: 0.5rem !important;
-  background-color: rgba(16, 13, 37, 0.6) !important; /* bg-black-100 */
+  background-color: rgba(16, 13, 37, 0.6) !important;
   border: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 
 .custom-metrics-title {
-  font-size: 0.75rem !important;
+  font-size: 0.72rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.1rem !important;
   text-transform: uppercase !important;
-  color: #5eead4 !important; /* accent */
+  color: #5eead4 !important;
   margin-bottom: 0.5rem !important;
 }
 
@@ -398,19 +496,20 @@ a {
 .custom-tags-container {
   display: flex !important;
   flex-wrap: wrap !important;
-  gap: 0.5rem !important;
+  gap: 0.45rem !important;
   margin-top: auto !important;
-  padding-top: 1.25rem !important;
+  padding-top: 1.125rem !important;
   border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 
 .custom-tag-badge {
-  padding: 0.35rem 0.65rem !important;
+  padding: 0.3rem 0.6rem !important;
   border-radius: 0.375rem !important;
-  font-size: 0.7rem !important;
+  font-size: 0.68rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.025em !important;
   transition: all 0.3s ease !important;
+  user-select: text !important;
 }
 
 .custom-tag-badge:hover {
@@ -418,43 +517,14 @@ a {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   CUSTOM COMPILER BYPASS SPOKES & BUTTON OVERRIDES
+   BUTTON STYLES
    ═══════════════════════════════════════════════════════════ */
 
-.custom-section-padding {
-  padding-left: 2rem !important; /* Mobile safe breathing margin */
-  padding-right: 2rem !important;
-  padding-top: 2rem !important; /* Reduced vertical padding to prevent blank voids */
-  padding-bottom: 2rem !important;
-}
-
-@media (min-width: 640px) {
-  .custom-section-padding {
-    padding-left: 4rem !important; /* sm:px-16 */
-    padding-right: 4rem !important;
-    padding-top: 3.5rem !important;
-    padding-bottom: 3.5rem !important;
-  }
-}
-
-@media (min-width: 768px) {
-  .custom-section-padding {
-    padding-left: 6rem !important; /* md:px-24 */
-    padding-right: 6rem !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  .custom-section-padding {
-    padding-left: 8rem !important; /* lg:px-32 */
-    padding-right: 8rem !important;
-  }
-}
-
-/* Static fully styled button to prevent text padding/wrap collisions under compiler drops */
 .custom-button {
-  display: inline-block !important;
-  padding: 1.05rem 2.75rem !important; /* py-4 px-10 standard spacing */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.875rem 2.5rem !important;
   border-radius: 0.75rem !important;
   font-weight: 600 !important;
   font-size: 14px !important;
@@ -467,6 +537,9 @@ a {
   text-align: center !important;
   white-space: nowrap !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 10 !important;
 }
 
 .custom-button:hover {
@@ -480,7 +553,7 @@ a {
   align-items: center !important;
   justify-content: center !important;
   gap: 0.75rem !important;
-  padding: 1.05rem 2.25rem !important;
+  padding: 0.875rem 2.25rem !important;
   border-radius: 0.75rem !important;
   font-weight: 600 !important;
   font-size: 14px !important;
@@ -492,6 +565,9 @@ a {
   transition: all 0.3s ease !important;
   white-space: nowrap !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 10 !important;
 }
 
 .custom-cta-button:hover {
@@ -500,20 +576,30 @@ a {
   background-color: rgba(94, 234, 212, 0.08) !important;
 }
 
-/* Equal card heights helper to force explicit height syncing */
+/* ═══════════════════════════════════════════════════════════
+   GRID EQUAL HEIGHTS
+   ═══════════════════════════════════════════════════════════ */
+
 .grid-equal-heights {
-  display: grid !important;
-  grid-auto-rows: 1fr !important;
+  align-items: stretch !important;
 }
 
-/* Static fully styled centered paragraph constraint to bypass JIT compilation drop */
+.grid-equal-heights > * {
+  height: 100% !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CENTERED PARAGRAPH
+   ═══════════════════════════════════════════════════════════ */
+
 .custom-paragraph-center {
-  max-width: 48rem !important; /* 768px / max-w-3xl equivalent */
+  max-width: 48rem !important;
   margin-left: auto !important;
   margin-right: auto !important;
   text-align: center !important;
-  line-height: 1.875rem !important; /* 30px */
+  line-height: 1.875rem !important;
   font-size: 15px !important;
   color: #aaa6c3 !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
 }
-

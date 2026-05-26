@@ -18,18 +18,15 @@ export default function Home() {
       {/* Hero — own stacking context */}
       <Hero />
 
-      {/* Content sections — isolated stacking context */}
+      {/* Content sections */}
       <div className="relative z-0 bg-hero-bg">
         <Experience />
         <Certifications />
         <Projects />
 
         {/* Contact */}
-        <section
-          id="contact"
-          className="custom-section-padding max-w-7xl mx-auto relative z-0"
-        >
-          <div className="flex flex-col items-center text-center px-4">
+        <section id="contact" className="custom-section-padding">
+          <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
             <h2 className="text-white font-black md:text-[40px] sm:text-[34px] xs:text-[28px] text-[24px]">
               Get In <span className="teal-gradient">Touch.</span>
             </h2>
@@ -46,7 +43,7 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="text-center py-16 border-t border-white/5 px-10 mt-20 relative z-10">
+        <footer className="text-center py-12 border-t border-white/5 px-6 mt-8 relative z-10">
           <p className="text-secondary text-sm tracking-wider opacity-60">
             Abdur Rehman &bull; BS Cybersecurity Student at FAST-NUCES Islamabad
           </p>

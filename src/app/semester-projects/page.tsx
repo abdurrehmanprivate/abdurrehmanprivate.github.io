@@ -121,65 +121,70 @@ export default function SemesterProjects() {
 
       {/* Header Bar */}
       <nav className="glassmorphism w-full z-50 border-b border-accent/5 sticky top-0">
-        <div className="max-w-7xl mx-auto px-10 sm:px-16 md:px-24 lg:px-32 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div
-              className="w-10 h-10 rounded-lg flex items-center justify-center text-lg font-bold transition-all duration-300 group-hover:scale-110"
-              style={{
-                background: "linear-gradient(135deg, rgba(145, 94, 255, 0.3), rgba(94, 234, 212, 0.3))",
-                border: "1px solid rgba(94, 234, 212, 0.2)",
-                color: "#5eead4",
-              }}
+        <div className="max-w-7xl mx-auto custom-section-padding" style={{ paddingTop: "1rem", paddingBottom: "1rem" }}>
+          <div className="flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-2 group">
+              <div
+                className="w-10 h-10 rounded-lg flex items-center justify-center text-lg font-bold transition-all duration-300 group-hover:scale-110"
+                style={{
+                  background: "linear-gradient(135deg, rgba(145, 94, 255, 0.3), rgba(94, 234, 212, 0.3))",
+                  border: "1px solid rgba(94, 234, 212, 0.2)",
+                  color: "#5eead4",
+                }}
+              >
+                AR
+              </div>
+              <span className="text-white font-semibold text-lg hidden sm:block">
+                Abdur Rehman
+              </span>
+            </Link>
+            <Link
+              href="/"
+              className="text-secondary hover:text-accent transition-colors duration-300 text-sm font-semibold tracking-wide uppercase flex items-center gap-2"
             >
-              AR
-            </div>
-            <span className="text-white font-semibold text-lg hidden sm:block">
-              Abdur Rehman
-            </span>
-          </Link>
-          <Link
-            href="/"
-            className="text-secondary hover:text-accent transition-colors duration-300 text-sm font-semibold tracking-wide uppercase flex items-center gap-2"
-          >
-            ← Back to Home
-          </Link>
+              ← Back to Home
+            </Link>
+          </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="custom-section-padding max-w-7xl mx-auto text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="sm:text-[18px] text-[14px] text-accent uppercase tracking-wider font-semibold">
-            Academic Coursework & Laboratory Prototypes
-          </p>
-          <h1 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-3">
-            Semester Projects<span className="text-accent">.</span>
-          </h1>
-          <p className="custom-paragraph-center mt-4">
-            A comprehensive repository of cybersecurity systems, cryptographic protocols, Web3 architectures, and forensic utilities engineered throughout my coursework at FAST-NUCES Islamabad.
-          </p>
-        </motion.div>
+      <section className="custom-section-padding" style={{ paddingBottom: "2rem" }}>
+        <div className="max-w-7xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <p className="sm:text-[18px] text-[14px] text-accent uppercase tracking-wider font-semibold">
+              Academic Coursework &amp; Laboratory Prototypes
+            </p>
+            <h1 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-3">
+              Semester Projects<span className="text-accent">.</span>
+            </h1>
+            <p className="custom-paragraph-center mt-4">
+              A comprehensive repository of cybersecurity systems, cryptographic protocols, Web3 architectures, and forensic utilities engineered throughout my coursework at FAST-NUCES Islamabad.
+            </p>
+          </motion.div>
+        </div>
       </section>
 
-      {/* Grid Container */}
-      <section className="custom-section-padding max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10 justify-items-center w-full grid-equal-heights">
-          {academicProjects.map((project, index) => (
-            <div key={project.title} className="w-full max-w-[380px] h-full flex">
+      {/* Grid */}
+      <section className="custom-section-padding" style={{ paddingTop: "0" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 w-full grid-equal-heights">
+            {academicProjects.map((project, index) => (
               <motion.div
+                key={project.title}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
-                className="w-full h-full flex"
+                className="h-full"
               >
-                <Tilt options={defaultTiltOptions} className="w-full h-full flex">
+                <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
                   <div
-                    className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
+                    className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
                     style={{
                       background: `linear-gradient(135deg, ${project.accentColor}20, transparent 50%, ${project.accentColor}10)`,
                     }}
@@ -192,8 +197,8 @@ export default function SemesterProjects() {
                       }}
                     />
 
-                    {/* Content Area - Static Classes to Bypass JIT limits */}
-                    <div className="custom-card-container semester-project-card w-full h-full">
+                    {/* Content */}
+                    <div className="custom-card-container semester-project-card w-full">
                       <div>
                         {/* Header */}
                         <div className="flex items-start justify-between">
@@ -216,9 +221,7 @@ export default function SemesterProjects() {
                         </div>
 
                         {/* Title and Course */}
-                        <h3 className="custom-card-title">
-                          {project.title}
-                        </h3>
+                        <h3 className="custom-card-title">{project.title}</h3>
                         <p className="custom-card-subtitle" style={{ color: `${project.accentColor}cc` }}>
                           {project.course}
                         </p>
@@ -229,25 +232,19 @@ export default function SemesterProjects() {
                         </p>
 
                         {/* Description */}
-                        <p className="custom-card-description">
-                          {project.description}
-                        </p>
+                        <p className="custom-card-description">{project.description}</p>
                       </div>
 
                       <div>
-                        {/* Metrics Block - Static Styles */}
+                        {/* Metrics Block */}
                         {project.metrics && (
                           <div className="custom-metrics-box">
-                            <p className="custom-metrics-title">
-                              Metrics & Outcomes
-                            </p>
-                            <p className="custom-metrics-content">
-                              {project.metrics}
-                            </p>
+                            <p className="custom-metrics-title">Metrics &amp; Outcomes</p>
+                            <p className="custom-metrics-content">{project.metrics}</p>
                           </div>
                         )}
 
-                        {/* Tags - Static custom container */}
+                        {/* Tags */}
                         <div className="custom-tags-container">
                           {project.tags.map((tag) => (
                             <span
@@ -268,13 +265,13 @@ export default function SemesterProjects() {
                   </div>
                 </Tilt>
               </motion.div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="text-center py-16 border-t border-white/5 relative z-10 px-10 mt-20">
+      <footer className="text-center py-12 border-t border-white/5 relative z-10 px-6 mt-8">
         <p className="text-secondary text-sm tracking-wider opacity-60">
           Abdur Rehman &bull; BS Cybersecurity Student at FAST-NUCES Islamabad
         </p>

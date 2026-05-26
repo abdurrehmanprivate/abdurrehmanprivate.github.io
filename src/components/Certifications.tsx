@@ -114,168 +114,156 @@ const defaultTiltOptions = {
 export default function Certifications() {
   return (
     <>
-      <section
-        id="certifications"
-        className="custom-section-padding max-w-7xl mx-auto relative z-0"
-      >
-      {/* Certifications Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.8 }}
-        className="px-2"
-      >
-        <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
-          Professional Credentials
-        </p>
-        <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
-          Certifications<span className="text-accent">.</span>
-        </h2>
-        <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
-          Industry-recognized professional certifications, cloud architecture credentials, and specialized digital forensics training.
-        </p>
-      </motion.div>
-
-      {/* Certifications Grid */}
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full grid-equal-heights">
-        {certifications.map((cert, index) => (
-          <div
-            key={cert.title}
-            className="w-full max-w-[360px] h-full flex"
+      {/* ── Certifications Section ── */}
+      <section id="certifications" className="custom-section-padding">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.8 }}
           >
-            <motion.div
-              className="w-full h-full flex"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
-            >
-              <Tilt options={defaultTiltOptions} className="w-full h-full flex">
-                <div
-                  className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
-                  style={{
-                    background: `linear-gradient(135deg, ${cert.accentColor}20, transparent 50%, ${cert.accentColor}10)`,
-                  }}
-                >
-                  {/* Hover border glow */}
-                  <div
-                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{
-                      background: `linear-gradient(135deg, ${cert.accentColor}40, transparent 40%, transparent 60%, ${cert.accentColor}30)`,
-                    }}
-                  />
+            <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
+              Professional Credentials
+            </p>
+            <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
+              Certifications<span className="text-accent">.</span>
+            </h2>
+            <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
+              Industry-recognized professional certifications, cloud architecture credentials, and specialized digital forensics training.
+            </p>
+          </motion.div>
 
-                  {/* Content Area - Static Classes to Bypass JIT limits */}
-                  <div className="custom-card-container cert-project-card w-full h-full">
-                    <div>
-                      {/* Header */}
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
-                          <span className="text-3xl">{cert.icon}</span>
-                          <span
-                            className="px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase"
-                            style={{
-                              background: `${cert.accentColor}15`,
-                              color: cert.accentColor,
-                              border: `1px solid ${cert.accentColor}30`,
-                            }}
-                          >
-                            {cert.issuer}
+          {/* Certifications Grid */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 w-full grid-equal-heights">
+            {certifications.map((cert, index) => (
+              <motion.div
+                key={cert.title}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
+                className="h-full"
+              >
+                <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
+                  <div
+                    className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
+                    style={{
+                      background: `linear-gradient(135deg, ${cert.accentColor}20, transparent 50%, ${cert.accentColor}10)`,
+                    }}
+                  >
+                    {/* Hover border glow */}
+                    <div
+                      className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      style={{
+                        background: `linear-gradient(135deg, ${cert.accentColor}40, transparent 40%, transparent 60%, ${cert.accentColor}30)`,
+                      }}
+                    />
+
+                    {/* Content */}
+                    <div className="custom-card-container cert-project-card w-full">
+                      <div>
+                        {/* Header */}
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-center gap-3">
+                            <span className="text-3xl">{cert.icon}</span>
+                            <span
+                              className="px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase"
+                              style={{
+                                background: `${cert.accentColor}15`,
+                                color: cert.accentColor,
+                                border: `1px solid ${cert.accentColor}30`,
+                              }}
+                            >
+                              {cert.issuer}
+                            </span>
+                          </div>
+                          <span className="text-[11px] text-secondary opacity-60 font-medium">
+                            {cert.date}
                           </span>
                         </div>
-                        <span className="text-[11px] text-secondary opacity-60 font-medium">
-                          {cert.date}
-                        </span>
+
+                        {/* Title */}
+                        <h3 className="custom-card-title">{cert.title}</h3>
+
+                        {/* Details */}
+                        <p className="custom-card-description">{cert.details}</p>
                       </div>
 
-                      {/* Title */}
-                      <h3 className="custom-card-title">
-                        {cert.title}
-                      </h3>
+                      <div>
+                        {/* Tags */}
+                        <div className="custom-tags-container">
+                          {cert.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="custom-tag-badge"
+                              style={{
+                                background: `${cert.accentColor}10`,
+                                color: cert.accentColor,
+                                border: `1px solid ${cert.accentColor}15`,
+                              }}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
 
-                      {/* Details */}
-                      <p className="custom-card-description">
-                        {cert.details}
-                      </p>
-                    </div>
-
-                    <div>
-                      {/* Tags - Static custom container */}
-                      <div className="custom-tags-container">
-                        {cert.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="custom-tag-badge"
-                            style={{
-                              background: `${cert.accentColor}10`,
-                              color: cert.accentColor,
-                              border: `1px solid ${cert.accentColor}15`,
-                            }}
+                        {/* Verification Link */}
+                        {cert.verificationUrl && (
+                          <a
+                            href={cert.verificationUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300"
+                            style={{ position: "relative", zIndex: 30 }}
                           >
-                            {tag}
-                          </span>
-                        ))}
+                            <span>Verify Credential</span>
+                            <span>↗</span>
+                          </a>
+                        )}
                       </div>
-
-                      {/* Verification Link */}
-                      {cert.verificationUrl && (
-                        <a
-                          href={cert.verificationUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-2 text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300"
-                        >
-                          <span>Verify Credential</span>
-                          <span>↗</span>
-                        </a>
-                      )}
                     </div>
                   </div>
-                </div>
-              </Tilt>
-            </motion.div>
+                </Tilt>
+              </motion.div>
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      </section>
 
-      {/* Standalone Achievements & Honors Section with separate viewport context */}
-      <section
-        id="achievements"
-        className="custom-section-padding max-w-7xl mx-auto relative z-0 mt-10"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.8 }}
-          className="px-2"
-        >
-          <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
-            Academic &amp; Leadership Distinctions
-          </p>
-          <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
-            Achievements &amp; Honors<span className="text-accent">.</span>
-          </h2>
-          <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
-            Recognitions of excellence and leadership within academic and cybersecurity programs.
-          </p>
-        </motion.div>
+      {/* ── Achievements & Honors Section ── */}
+      <section id="achievements" className="custom-section-padding">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.8 }}
+          >
+            <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
+              Academic &amp; Leadership Distinctions
+            </p>
+            <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
+              Achievements &amp; Honors<span className="text-accent">.</span>
+            </h2>
+            <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
+              Recognitions of excellence and leadership within academic and cybersecurity programs.
+            </p>
+          </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 justify-items-center max-w-4xl mx-auto w-full grid-equal-heights">
-          {achievements.map((ach, index) => (
-            <div key={ach.title} className="w-full max-w-[480px] h-full flex">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full grid-equal-heights">
+            {achievements.map((ach, index) => (
               <motion.div
+                key={ach.title}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="w-full h-full flex"
+                className="h-full"
               >
-                <Tilt options={defaultTiltOptions} className="w-full h-full flex">
+                <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
                   <div
-                    className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
+                    className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
                     style={{
                       background: `linear-gradient(135deg, ${ach.accentColor}20, transparent 50%, ${ach.accentColor}10)`,
                     }}
@@ -288,8 +276,8 @@ export default function Certifications() {
                       }}
                     />
 
-                    {/* Content Box - Static Classes to Bypass JIT limits */}
-                    <div className="custom-card-container w-full h-full">
+                    {/* Content */}
+                    <div className="custom-card-container w-full">
                       <div>
                         {/* Header */}
                         <div className="flex items-start justify-between">
@@ -312,14 +300,10 @@ export default function Certifications() {
                         </div>
 
                         {/* Title */}
-                        <h3 className="custom-card-title">
-                          {ach.title}
-                        </h3>
+                        <h3 className="custom-card-title">{ach.title}</h3>
 
                         {/* Details */}
-                        <p className="custom-card-description">
-                          {ach.details}
-                        </p>
+                        <p className="custom-card-description">{ach.details}</p>
                       </div>
 
                       {/* Metric Block */}
@@ -342,8 +326,8 @@ export default function Certifications() {
                   </div>
                 </Tilt>
               </motion.div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
     </>
