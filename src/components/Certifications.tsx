@@ -80,14 +80,26 @@ const certifications: Certification[] = [
     accentColor: "#f59e0b",
     icon: "🔓",
   },
+];
+
+const achievements = [
   {
     title: "Dean's Honor List",
-    issuer: "FAST-NUCES Islamabad",
+    organization: "FAST-NUCES Islamabad",
     date: "Spring 2025",
-    details: "Academic recognition awarded by the Department of Cyber Security at FAST-NUCES Islamabad for outstanding GPA performance (CGPA: 3.13).",
-    tags: ["Academic Excellence", "FAST-NUCES", "Cyber Security"],
+    details: "Earned academic distinction and placement on the Dean's Honor List at FAST-NUCES Islamabad for outstanding academic and GPA performance in the Department of Cyber Security.",
+    metric: "CGPA: 3.13 / 4.00",
     accentColor: "#22c55e",
     icon: "🏅",
+  },
+  {
+    title: "Teaching Assistant & Lab Demonstrator",
+    organization: "FAST-NUCES Islamabad",
+    date: "Aug 2024 - Present",
+    details: "Selected to lead technical lab sessions for Ethical Hacking, Network Security, and Computer Networks courses, mentoring 100+ cybersecurity students on enterprise infrastructure.",
+    metric: "100+ Students Mentored",
+    accentColor: "#5eead4",
+    icon: "🎓",
   },
 ];
 
@@ -105,6 +117,7 @@ export default function Certifications() {
       id="certifications"
       className="sm:px-16 px-6 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
     >
+      {/* Certifications Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -122,6 +135,7 @@ export default function Certifications() {
         </p>
       </motion.div>
 
+      {/* Certifications Grid */}
       <div className="mt-20 flex flex-wrap justify-center gap-7">
         {certifications.map((cert, index) => (
           <div
@@ -150,11 +164,11 @@ export default function Certifications() {
                     }}
                   />
 
-                  {/* Content Area */}
-                  <div className="relative bg-tertiary rounded-2xl p-6 min-h-[380px] flex flex-col justify-between h-full">
+                  {/* Content Area - Fixed padding (p-8) and height (min-h-[440px]) to prevent clipping */}
+                  <div className="relative bg-tertiary rounded-2xl p-8 min-h-[440px] flex flex-col justify-between h-full">
                     <div>
                       {/* Header */}
-                      <div className="flex items-start justify-between mb-4">
+                      <div className="flex items-start justify-between mb-5">
                         <div className="flex items-center gap-3">
                           <span className="text-3xl">{cert.icon}</span>
                           <span
@@ -185,12 +199,12 @@ export default function Certifications() {
                     </div>
 
                     <div className="mt-6">
-                      {/* Tags */}
+                      {/* Tags - Kept perfectly clear of boundaries */}
                       <div className="flex flex-wrap gap-2 mb-4 pt-4 border-t border-white/5">
                         {cert.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-1 rounded-md text-[10px] font-medium tracking-wide"
+                            className="px-2.5 py-1 rounded-md text-[10px] font-medium tracking-wide transition-all"
                             style={{
                               background: `${cert.accentColor}10`,
                               color: cert.accentColor,
@@ -221,6 +235,108 @@ export default function Certifications() {
             </motion.div>
           </div>
         ))}
+      </div>
+
+      {/* NEW: Achievements & Honors Section - Beautifully Separated */}
+      <div className="mt-28">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8 }}
+        >
+          <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
+            Academic & Leadership Distinctions
+          </p>
+          <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
+            Achievements & Honors<span className="text-accent">.</span>
+          </h2>
+          <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
+            Recognitions of excellence and leadership within academic departments and specialized learning cohorts.
+          </p>
+        </motion.div>
+
+        <div className="mt-16 flex flex-wrap justify-center gap-8">
+          {achievements.map((ach, index) => (
+            <div key={ach.title} className="xs:w-[480px] w-full shrink-0">
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+              >
+                <Tilt options={defaultTiltOptions}>
+                  <div
+                    className="relative rounded-2xl p-[1px] overflow-hidden group"
+                    style={{
+                      background: `linear-gradient(135deg, ${ach.accentColor}20, transparent 50%, ${ach.accentColor}10)`,
+                    }}
+                  >
+                    {/* Hover border glow */}
+                    <div
+                      className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      style={{
+                        background: `linear-gradient(135deg, ${ach.accentColor}30, transparent 40%, transparent 60%, ${ach.accentColor}20)`,
+                      }}
+                    />
+
+                    {/* Content Box */}
+                    <div className="relative bg-tertiary rounded-2xl p-8 min-h-[260px] flex flex-col justify-between">
+                      <div>
+                        {/* Header */}
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <span className="text-4xl">{ach.icon}</span>
+                            <span
+                              className="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase"
+                              style={{
+                                background: `${ach.accentColor}15`,
+                                color: ach.accentColor,
+                                border: `1px solid ${ach.accentColor}30`,
+                              }}
+                            >
+                              {ach.organization}
+                            </span>
+                          </div>
+                          <span className="text-xs text-secondary font-semibold opacity-70">
+                            {ach.date}
+                          </span>
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="text-white text-[22px] font-bold mt-2">
+                          {ach.title}
+                        </h3>
+
+                        {/* Details */}
+                        <p className="text-secondary text-[14px] leading-[24px] mt-3">
+                          {ach.details}
+                        </p>
+                      </div>
+
+                      {/* Metric Block */}
+                      <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+                        <span className="text-[11px] uppercase font-bold tracking-wider text-secondary opacity-60">
+                          Outcome / Metric
+                        </span>
+                        <span
+                          className="px-3 py-1 rounded-md text-xs font-bold"
+                          style={{
+                            background: `${ach.accentColor}15`,
+                            color: ach.accentColor,
+                            border: `1px solid ${ach.accentColor}25`,
+                          }}
+                        >
+                          {ach.metric}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </Tilt>
+              </motion.div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

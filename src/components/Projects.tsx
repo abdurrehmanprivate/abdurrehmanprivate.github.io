@@ -91,9 +91,9 @@ function ProjectCard({
             />
 
             {/* Card Content */}
-            <div className="relative bg-tertiary rounded-2xl p-5 min-h-[380px] flex flex-col">
+            <div className="relative bg-tertiary rounded-2xl p-8 min-h-[440px] flex flex-col justify-between h-full">
               {/* Header */}
-              <div className="flex items-start justify-between mb-5">
+              <div className="flex items-start justify-between mb-6">
                 <div>
                   <div className="flex items-center gap-3 mb-2">
                     <span className="text-3xl">{project.icon}</span>
@@ -123,12 +123,12 @@ function ProjectCard({
               </div>
 
               {/* Description */}
-              <p className="text-secondary text-[14px] leading-[24px] flex-grow">
+              <p className="text-secondary text-[14px] leading-[24px] flex-grow mb-6">
                 {project.description}
               </p>
 
               {/* Tech Tags */}
-              <div className="flex flex-wrap gap-2 mt-5 pt-5 border-t border-white/5">
+              <div className="flex flex-wrap gap-2 mt-auto pt-5 border-t border-white/5">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}

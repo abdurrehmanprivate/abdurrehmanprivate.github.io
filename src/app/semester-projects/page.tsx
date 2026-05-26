@@ -193,7 +193,7 @@ export default function SemesterProjects() {
                     />
 
                     {/* Content Area */}
-                    <div className="relative bg-tertiary rounded-2xl p-6 min-h-[460px] flex flex-col justify-between h-full">
+                    <div className="relative bg-tertiary rounded-2xl p-8 min-h-[500px] flex flex-col justify-between h-full">
                       <div>
                         {/* Header */}
                         <div className="flex items-start justify-between mb-4">
