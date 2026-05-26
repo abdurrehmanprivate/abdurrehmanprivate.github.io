@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Tilt } from "react-tilt";
+import Link from "next/link";
 
 /* ═══════════════════════════════════════════════════════════
    PROJECT DATA — IMMUTABLE FACTS ONLY
@@ -183,6 +184,16 @@ export default function Projects() {
         {projects.map((project, index) => (
           <ProjectCard key={project.title} project={project} index={index} />
         ))}
+      </div>
+
+      <div className="mt-16 flex justify-center">
+        <Link
+          href="/semester-projects"
+          className="px-8 py-4 rounded-xl font-semibold text-[14px] tracking-wider uppercase bg-tertiary border border-accent/30 text-accent transition-all duration-300 hover:scale-105 hover:border-accent/60 hover:bg-accent/5 flex items-center gap-3 shadow-lg"
+        >
+          <span>Explore Academic & Coursework Projects</span>
+          <span className="text-[16px]">→</span>
+        </Link>
       </div>
     </section>
   );
