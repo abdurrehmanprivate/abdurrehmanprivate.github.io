@@ -67,7 +67,7 @@ function ProjectCard({
   index: number;
 }) {
   return (
-    <div className="xs:w-[360px] w-full shrink-0">
+    <div className="w-full max-w-[360px] shrink-0">
       <motion.div
         className="w-full h-full"
         initial={{ opacity: 0, y: 50 }}
@@ -159,7 +159,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="sm:px-16 px-8 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
+      className="px-10 sm:px-16 md:px-24 lg:px-32 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
     >
       <motion.div
         initial={{ opacity: 0, y: 30 }}

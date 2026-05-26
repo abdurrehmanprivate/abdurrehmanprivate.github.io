@@ -32,7 +32,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-16 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-10 sm:px-16 md:px-24 lg:px-32 py-4 flex items-center justify-between">
         {/* Logo */}
         <a
           href="#"

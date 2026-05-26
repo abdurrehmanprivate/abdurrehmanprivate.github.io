@@ -115,7 +115,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="sm:px-16 px-8 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
+      className="px-10 sm:px-16 md:px-24 lg:px-32 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
     >
       {/* Certifications Header */}
       <motion.div
@@ -141,7 +141,7 @@ export default function Certifications() {
         {certifications.map((cert, index) => (
           <div
             key={cert.title}
-            className="xs:w-[360px] w-full shrink-0"
+            className="w-full max-w-[360px] shrink-0"
           >
             <motion.div
               className="w-full h-full"
@@ -260,7 +260,7 @@ export default function Certifications() {
 
         <div className="mt-16 flex flex-wrap justify-center gap-8">
           {achievements.map((ach, index) => (
-            <div key={ach.title} className="xs:w-[480px] w-full shrink-0">
+            <div key={ach.title} className="w-full max-w-[480px] shrink-0">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}

@@ -119,7 +119,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="sm:px-16 px-8 sm:py-16 py-10 max-w-7xl mx-auto relative z-0 overflow-hidden"
+      className="px-10 sm:px-16 md:px-24 lg:px-32 sm:py-16 py-10 max-w-7xl mx-auto relative z-0 overflow-hidden"
     >
       <motion.div
         initial={{ opacity: 0, y: 30 }}

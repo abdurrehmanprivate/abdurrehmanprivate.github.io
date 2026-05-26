@@ -121,7 +121,7 @@ export default function SemesterProjects() {
 
       {/* Header Bar */}
       <nav className="glassmorphism w-full z-50 border-b border-accent/5 sticky top-0">
-        <div className="max-w-7xl mx-auto px-6 sm:px-16 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-10 sm:px-16 md:px-24 lg:px-32 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <div
               className="w-10 h-10 rounded-lg flex items-center justify-center text-lg font-bold transition-all duration-300 group-hover:scale-110"
@@ -147,7 +147,7 @@ export default function SemesterProjects() {
       </nav>
 
       {/* Hero Section */}
-      <section className="sm:px-16 px-8 pt-16 pb-8 max-w-7xl mx-auto text-center relative z-10">
+      <section className="px-10 sm:px-16 md:px-24 lg:px-32 pt-16 pb-8 max-w-7xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -166,10 +166,10 @@ export default function SemesterProjects() {
       </section>
 
       {/* Grid Container */}
-      <section className="sm:px-16 px-8 pb-20 max-w-7xl mx-auto relative z-10">
+      <section className="px-10 sm:px-16 md:px-24 lg:px-32 pb-20 max-w-7xl mx-auto relative z-10">
         <div className="flex flex-wrap justify-center gap-8 mt-12">
           {academicProjects.map((project, index) => (
-            <div key={project.title} className="xs:w-[380px] sm:w-[360px] md:w-[380px] w-full shrink-0">
+            <div key={project.title} className="w-full max-w-[380px] shrink-0">
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -274,7 +274,7 @@ export default function SemesterProjects() {
       </section>
 
       {/* Footer */}
-      <footer className="text-center py-10 border-t border-white/5 relative z-10">
+      <footer className="text-center py-10 border-t border-white/5 relative z-10 px-10">
         <p className="text-secondary text-sm opacity-60">
           &copy; 2026 Abdur Rehman. All rights reserved.
         </p>

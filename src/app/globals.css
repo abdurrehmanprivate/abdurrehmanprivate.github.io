@@ -221,7 +221,13 @@ a {
   border: 1px solid rgba(94, 234, 212, 0.08) !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
   border-radius: 12px !important;
-  padding: 28px 32px !important;
+  padding: 1.5rem !important;
+}
+
+@media (min-width: 640px) {
+  .vertical-timeline-element-content {
+    padding: 2rem 2rem !important;
+  }
 }
 
 .vertical-timeline-element-content-arrow {
@@ -272,8 +278,48 @@ a {
   height: 100% !important;
   background-color: #151030 !important; /* bg-tertiary */
   border-radius: 1rem !important; /* rounded-2xl */
-  padding: 2.5rem 2.5rem 2.75rem 2.5rem !important; /* 40px/44px padding for comfortable spacing from edges */
   box-sizing: border-box !important;
+  
+  /* Responsive padding for comfortable spacing */
+  padding: 1.5rem !important; /* 24px on very small mobile */
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}
+
+@media (min-width: 450px) {
+  .custom-card-container {
+    padding: 2rem !important; /* 32px on larger mobile/tablets */
+  }
+}
+
+@media (min-width: 768px) {
+  .custom-card-container {
+    padding: 2.5rem 2.5rem 2.75rem 2.5rem !important; /* 40px/44px on desktop */
+  }
+}
+
+/* Force selection and interaction inside our custom cards */
+.custom-card-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+}
+
+/* Ensure links and interactive elements inside cards are always clickable */
+.custom-card-container a,
+.custom-card-container button {
+  position: relative !important;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+}
+
+/* Glare overlays must allow pointer events to pass through so content can be selected and clicked */
+.js-tilt-glare,
+.js-tilt-glare-inner {
+  pointer-events: none !important;
 }
 
 /* Specific min-heights for different sections to allow uniform layout without overflow */

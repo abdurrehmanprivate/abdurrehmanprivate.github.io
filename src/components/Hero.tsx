@@ -127,7 +127,7 @@ export default function Hero() {
       className="relative w-full h-screen mx-auto overflow-hidden bg-hero-bg"
     >
       {/* Text Content — z-10 above canvas */}
-      <div className="absolute inset-0 top-[120px] max-w-7xl mx-auto sm:px-16 px-6 flex flex-row items-start gap-5 z-10">
+      <div className="absolute inset-0 top-[120px] max-w-7xl mx-auto px-10 sm:px-16 md:px-24 lg:px-32 flex flex-row items-start gap-5 z-10">
         {/* Accent Line */}
         <div className="flex flex-col justify-center items-center mt-5">
           <div className="w-5 h-5 rounded-full bg-violet" />

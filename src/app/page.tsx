@@ -27,7 +27,7 @@ export default function Home() {
         {/* Contact */}
         <section
           id="contact"
-          className="sm:px-16 px-8 sm:py-20 py-14 max-w-7xl mx-auto relative z-0"
+          className="px-10 sm:px-16 md:px-24 lg:px-32 sm:py-20 py-14 max-w-7xl mx-auto relative z-0"
         >
           <div className="flex flex-col items-center text-center px-4">
             <h2 className="text-white font-black md:text-[40px] sm:text-[34px] xs:text-[28px] text-[24px]">
@@ -46,7 +46,7 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="text-center py-10 border-t border-white/5">
+        <footer className="text-center py-10 border-t border-white/5 px-10">
           <p className="text-secondary text-sm opacity-60">
             &copy; 2026 Abdur Rehman. All rights reserved.
           </p>
