@@ -577,15 +577,21 @@ a {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   GRID EQUAL HEIGHTS
+   GRID EQUAL HEIGHTS — Force rows to be equal across the grid
    ═══════════════════════════════════════════════════════════ */
 
 .grid-equal-heights {
+  grid-auto-rows: 1fr; /* Force all rows to be equal */
   align-items: stretch !important;
 }
 
 .grid-equal-heights > * {
   height: 100% !important;
+}
+
+/* Prevent hover/glow overlays from intercepting click/hover/text selection events */
+.group > .absolute.inset-0.rounded-2xl {
+  pointer-events: none !important;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -602,4 +608,47 @@ a {
   color: #aaa6c3 !important;
   padding-left: 1rem !important;
   padding-right: 1rem !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BULLETPROOF LAYOUT PADDING OVERRIDES
+   ═══════════════════════════════════════════════════════════ */
+
+/* Mobile fallback */
+#about > div.absolute.inset-0.top-\[120px\],
+nav > div.max-w-7xl {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+@media (min-width: 450px) {
+  #about > div.absolute.inset-0.top-\[120px\],
+  nav > div.max-w-7xl {
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+  }
+}
+
+@media (min-width: 640px) {
+  #about > div.absolute.inset-0.top-\[120px\],
+  nav > div.max-w-7xl {
+    padding-left: 4rem !important;
+    padding-right: 4rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  #about > div.absolute.inset-0.top-\[120px\],
+  nav > div.max-w-7xl {
+    padding-left: 6rem !important;
+    padding-right: 6rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  #about > div.absolute.inset-0.top-\[120px\],
+  nav > div.max-w-7xl {
+    padding-left: 8rem !important;
+    padding-right: 8rem !important;
+  }
 }
