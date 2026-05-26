@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Certifications from "@/components/Certifications";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       {/* Content sections — isolated stacking context */}
       <div className="relative z-0 bg-hero-bg">
         <Experience />
+        <Certifications />
         <Projects />
 
         {/* Contact */}
@@ -36,7 +38,7 @@ export default function Home() {
               security consulting engagements.
             </p>
             <a
-              href="mailto:abdurrehman@example.com"
+              href="mailto:abdurrehmanprivate@gmail.com"
               className="mt-10 px-8 py-4 rounded-xl font-semibold text-[14px] tracking-wider uppercase bg-tertiary border border-accent/30 text-accent transition-all duration-300 hover:scale-105 hover:border-accent/60"
             >
               Say Hello
