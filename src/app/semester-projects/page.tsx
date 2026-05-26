@@ -147,7 +147,7 @@ export default function SemesterProjects() {
       </nav>
 
       {/* Hero Section */}
-      <section className="px-10 sm:px-16 md:px-24 lg:px-32 pt-16 pb-8 max-w-7xl mx-auto text-center relative z-10">
+      <section className="custom-section-padding max-w-7xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -159,27 +159,27 @@ export default function SemesterProjects() {
           <h1 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-3">
             Semester Projects<span className="text-accent">.</span>
           </h1>
-          <p className="mt-4 text-secondary text-[16px] max-w-3xl mx-auto leading-[30px]">
+          <p className="mt-4 text-secondary text-[16px] max-w-3xl mx-auto leading-[30px] text-center">
             A comprehensive repository of cybersecurity systems, cryptographic protocols, Web3 architectures, and forensic utilities engineered throughout my coursework at FAST-NUCES Islamabad.
           </p>
         </motion.div>
       </section>
 
       {/* Grid Container */}
-      <section className="px-10 sm:px-16 md:px-24 lg:px-32 pb-20 max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-wrap justify-center gap-8 mt-12">
+      <section className="custom-section-padding max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12 justify-items-center w-full">
           {academicProjects.map((project, index) => (
-            <div key={project.title} className="w-full max-w-[380px] shrink-0">
+            <div key={project.title} className="w-full max-w-[380px] h-full flex">
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
-                className="w-full h-full"
+                className="w-full h-full flex"
               >
-                <Tilt options={defaultTiltOptions}>
+                <Tilt options={defaultTiltOptions} className="w-full h-full flex">
                   <div
-                    className="relative rounded-2xl p-[1px] overflow-hidden h-full group"
+                    className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
                     style={{
                       background: `linear-gradient(135deg, ${project.accentColor}20, transparent 50%, ${project.accentColor}10)`,
                     }}
@@ -193,7 +193,7 @@ export default function SemesterProjects() {
                     />
 
                     {/* Content Area - Static Classes to Bypass JIT limits */}
-                    <div className="custom-card-container semester-project-card">
+                    <div className="custom-card-container semester-project-card w-full h-full">
                       <div>
                         {/* Header */}
                         <div className="flex items-start justify-between">
@@ -274,9 +274,9 @@ export default function SemesterProjects() {
       </section>
 
       {/* Footer */}
-      <footer className="text-center py-10 border-t border-white/5 relative z-10 px-10">
-        <p className="text-secondary text-sm opacity-60">
-          &copy; 2026 Abdur Rehman. All rights reserved.
+      <footer className="text-center py-16 border-t border-white/5 relative z-10 px-10 mt-20">
+        <p className="text-secondary text-sm tracking-wider opacity-60">
+          Abdur Rehman &bull; BS Cybersecurity Student at FAST-NUCES Islamabad
         </p>
       </footer>
     </main>

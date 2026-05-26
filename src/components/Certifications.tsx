@@ -115,7 +115,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="px-10 sm:px-16 md:px-24 lg:px-32 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
+      className="custom-section-padding max-w-7xl mx-auto relative z-0"
     >
       {/* Certifications Header */}
       <motion.div
@@ -137,22 +137,22 @@ export default function Certifications() {
       </motion.div>
 
       {/* Certifications Grid */}
-      <div className="mt-20 flex flex-wrap justify-center gap-7">
+      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full">
         {certifications.map((cert, index) => (
           <div
             key={cert.title}
-            className="w-full max-w-[360px] shrink-0"
+            className="w-full max-w-[360px] h-full flex"
           >
             <motion.div
-              className="w-full h-full"
+              className="w-full h-full flex"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
             >
-              <Tilt options={defaultTiltOptions}>
+              <Tilt options={defaultTiltOptions} className="w-full h-full flex">
                 <div
-                  className="relative rounded-2xl p-[1px] overflow-hidden h-full group"
+                  className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
                   style={{
                     background: `linear-gradient(135deg, ${cert.accentColor}20, transparent 50%, ${cert.accentColor}10)`,
                   }}
@@ -166,7 +166,7 @@ export default function Certifications() {
                   />
 
                   {/* Content Area - Static Classes to Bypass JIT limits */}
-                  <div className="custom-card-container cert-project-card">
+                  <div className="custom-card-container cert-project-card w-full h-full">
                     <div>
                       {/* Header */}
                       <div className="flex items-start justify-between">
@@ -258,18 +258,19 @@ export default function Certifications() {
           </p>
         </motion.div>
 
-        <div className="mt-16 flex flex-wrap justify-center gap-8">
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 justify-items-center max-w-4xl mx-auto w-full">
           {achievements.map((ach, index) => (
-            <div key={ach.title} className="w-full max-w-[480px] shrink-0">
+            <div key={ach.title} className="w-full max-w-[480px] h-full flex">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
+                className="w-full h-full flex"
               >
-                <Tilt options={defaultTiltOptions}>
+                <Tilt options={defaultTiltOptions} className="w-full h-full flex">
                   <div
-                    className="relative rounded-2xl p-[1px] overflow-hidden group"
+                    className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
                     style={{
                       background: `linear-gradient(135deg, ${ach.accentColor}20, transparent 50%, ${ach.accentColor}10)`,
                     }}
@@ -283,7 +284,7 @@ export default function Certifications() {
                     />
 
                     {/* Content Box - Static Classes to Bypass JIT limits */}
-                    <div className="custom-card-container">
+                    <div className="custom-card-container w-full h-full">
                       <div>
                         {/* Header */}
                         <div className="flex items-start justify-between">

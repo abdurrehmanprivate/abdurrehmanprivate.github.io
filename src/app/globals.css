@@ -417,3 +417,86 @@ a {
   transform: scale(1.05) !important;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   CUSTOM COMPILER BYPASS SPOKES & BUTTON OVERRIDES
+   ═══════════════════════════════════════════════════════════ */
+
+.custom-section-padding {
+  padding-left: 2rem !important; /* Mobile safe breathing margin */
+  padding-right: 2rem !important;
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (min-width: 640px) {
+  .custom-section-padding {
+    padding-left: 4rem !important; /* sm:px-16 */
+    padding-right: 4rem !important;
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .custom-section-padding {
+    padding-left: 6rem !important; /* md:px-24 */
+    padding-right: 6rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .custom-section-padding {
+    padding-left: 8rem !important; /* lg:px-32 */
+    padding-right: 8rem !important;
+  }
+}
+
+/* Static fully styled button to prevent text padding/wrap collisions under compiler drops */
+.custom-button {
+  display: inline-block !important;
+  padding: 1.05rem 2.75rem !important; /* py-4 px-10 standard spacing */
+  border-radius: 0.75rem !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  background-color: #151030 !important;
+  border: 1px solid rgba(94, 234, 212, 0.3) !important;
+  color: #5eead4 !important;
+  transition: all 0.3s ease !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+.custom-button:hover {
+  transform: scale(1.05) !important;
+  border-color: rgba(94, 234, 212, 0.6) !important;
+  background-color: rgba(94, 234, 212, 0.08) !important;
+}
+
+.custom-cta-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  padding: 1.05rem 2.25rem !important;
+  border-radius: 0.75rem !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  background-color: #151030 !important;
+  border: 1px solid rgba(94, 234, 212, 0.3) !important;
+  color: #5eead4 !important;
+  transition: all 0.3s ease !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+.custom-cta-button:hover {
+  transform: scale(1.05) !important;
+  border-color: rgba(94, 234, 212, 0.6) !important;
+  background-color: rgba(94, 234, 212, 0.08) !important;
+}
+

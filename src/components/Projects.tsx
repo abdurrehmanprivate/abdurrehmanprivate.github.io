@@ -67,17 +67,17 @@ function ProjectCard({
   index: number;
 }) {
   return (
-    <div className="w-full max-w-[360px] shrink-0">
+    <div className="w-full max-w-[360px] h-full flex">
       <motion.div
-        className="w-full h-full"
+        className="w-full h-full flex"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.6, delay: index * 0.2 }}
       >
-        <Tilt options={defaultTiltOptions}>
+        <Tilt options={defaultTiltOptions} className="w-full h-full flex">
           <div
-            className="relative rounded-2xl p-[1px] overflow-hidden group"
+            className="relative rounded-2xl p-[1px] overflow-hidden w-full h-full group flex"
             style={{
               background: `linear-gradient(135deg, ${project.accentColor}20, transparent 50%, ${project.accentColor}10)`,
             }}
@@ -91,7 +91,7 @@ function ProjectCard({
             />
 
             {/* Card Content Area - Static Classes to Bypass JIT limits */}
-            <div className="custom-card-container main-project-card">
+            <div className="custom-card-container main-project-card w-full h-full">
               {/* Header */}
               <div className="flex items-start justify-between">
                 <div>
@@ -159,7 +159,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="px-10 sm:px-16 md:px-24 lg:px-32 sm:py-16 py-10 max-w-7xl mx-auto relative z-0"
+      className="custom-section-padding max-w-7xl mx-auto relative z-0"
     >
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -181,7 +181,7 @@ export default function Projects() {
         </p>
       </motion.div>
 
-      <div className="mt-20 flex flex-wrap justify-center gap-7">
+      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 justify-items-center w-full">
         {projects.map((project, index) => (
           <ProjectCard key={project.title} project={project} index={index} />
         ))}
@@ -190,7 +190,7 @@ export default function Projects() {
       <div className="mt-16 flex justify-center">
         <Link
           href="/semester-projects"
-          className="px-8 py-4 rounded-xl font-semibold text-[14px] tracking-wider uppercase bg-tertiary border border-accent/30 text-accent transition-all duration-300 hover:scale-105 hover:border-accent/60 hover:bg-accent/5 flex items-center gap-3 shadow-lg"
+          className="custom-cta-button shadow-lg"
         >
           <span>Explore Academic & Coursework Projects</span>
           <span className="text-[16px]">→</span>
