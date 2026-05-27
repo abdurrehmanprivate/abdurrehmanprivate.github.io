@@ -133,7 +133,7 @@ export default function Hero() {
       className="relative w-full min-h-screen mx-auto overflow-hidden bg-hero-bg flex items-start"
     >
       {/* Container: Stacked layout with text on left, globe centered at bottom */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 pt-[120px] pb-10 flex flex-col justify-start gap-10 w-full z-10 min-h-screen">
+      <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 pt-32 pb-10 flex flex-col justify-start gap-10 w-full z-10 min-h-screen">
         
         {/* Top: Accent Line + Text Content (Left Aligned) */}
         <div className="flex flex-row items-start gap-5 w-full max-w-4xl">
