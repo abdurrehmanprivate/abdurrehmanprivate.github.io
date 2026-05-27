@@ -43,9 +43,9 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="text-center py-12 border-t border-white/5 px-6 mt-8 relative z-10">
-          <p className="text-secondary text-sm tracking-wider opacity-60">
-            Abdur Rehman &bull; BS Cybersecurity Student at FAST-NUCES Islamabad
+        <footer className="text-center py-10 border-t border-white/10 px-6 mt-4 relative z-10 bg-[#050810]">
+          <p className="text-secondary text-sm tracking-widest font-semibold" style={{opacity: 0.8}}>
+            &copy; 2026 Abdur Rehman. System SECURED.
           </p>
         </footer>
       </div>

@@ -248,7 +248,7 @@ export default function Certifications() {
             </p>
           </motion.div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full grid-equal-heights">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full mx-auto grid-equal-heights">
             {achievements.map((ach, index) => (
               <motion.div
                 key={ach.title}

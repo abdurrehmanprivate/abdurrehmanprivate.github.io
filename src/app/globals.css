@@ -332,16 +332,16 @@ a {
 .custom-section-padding {
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
-  padding-top: 4rem !important;
-  padding-bottom: 4rem !important;
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
 }
 
 @media (min-width: 640px) {
   .custom-section-padding {
     padding-left: 3rem !important;
     padding-right: 3rem !important;
-    padding-top: 5rem !important;
-    padding-bottom: 5rem !important;
+    padding-top: 3.75rem !important;
+    padding-bottom: 3.75rem !important;
   }
 }
 
@@ -613,15 +613,13 @@ a {
    BULLETPROOF LAYOUT PADDING OVERRIDES
    ═══════════════════════════════════════════════════════════ */
 
-/* Mobile fallback */
-#about > div.absolute.inset-0.top-\[120px\],
+/* Navbar padding */
 nav > div.max-w-7xl {
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
 }
 
 @media (min-width: 450px) {
-  #about > div.absolute.inset-0.top-\[120px\],
   nav > div.max-w-7xl {
     padding-left: 2.5rem !important;
     padding-right: 2.5rem !important;
@@ -629,7 +627,6 @@ nav > div.max-w-7xl {
 }
 
 @media (min-width: 640px) {
-  #about > div.absolute.inset-0.top-\[120px\],
   nav > div.max-w-7xl {
     padding-left: 4rem !important;
     padding-right: 4rem !important;
@@ -637,7 +634,6 @@ nav > div.max-w-7xl {
 }
 
 @media (min-width: 768px) {
-  #about > div.absolute.inset-0.top-\[120px\],
   nav > div.max-w-7xl {
     padding-left: 6rem !important;
     padding-right: 6rem !important;
@@ -645,9 +641,13 @@ nav > div.max-w-7xl {
 }
 
 @media (min-width: 1024px) {
-  #about > div.absolute.inset-0.top-\[120px\],
   nav > div.max-w-7xl {
     padding-left: 8rem !important;
     padding-right: 8rem !important;
   }
+}
+
+/* Footer */
+footer {
+  background-color: #050810;
 }
