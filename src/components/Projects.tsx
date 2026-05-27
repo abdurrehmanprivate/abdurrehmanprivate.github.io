@@ -170,13 +170,13 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="mt-20 flex flex-wrap justify-center gap-7 w-full">
+        <div className="mt-20 mb-16 flex flex-wrap justify-center gap-7 w-full">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
 
-        <div className="mt-24 flex justify-center relative z-20">
+        <div className="mt-32 pt-10 flex justify-center relative z-20">
           <Link
             href="/semester-projects"
             className="custom-cta-button shadow-lg"
