@@ -132,54 +132,64 @@ export default function Hero() {
       id="about"
       className="relative w-full min-h-screen md:h-screen mx-auto overflow-hidden bg-hero-bg flex items-center"
     >
-      {/* Centered Content Container */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 pt-[120px] pb-10 flex flex-col items-center justify-start gap-10 w-full z-10 h-full">
+      {/* Container: Stacked layout with text on left, globe centered at bottom */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 pt-[120px] pb-10 flex flex-col justify-start gap-10 w-full z-10 min-h-screen">
         
-        {/* Top: Text Content Centered */}
-        <div className="flex flex-col items-center text-center gap-2 w-full mt-10">
-          <motion.p
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-accent font-light sm:text-[20px] text-[16px] lg:text-[24px] tracking-[2px]"
-          >
-            Hello! I&apos;m
-          </motion.p>
+        {/* Top: Accent Line + Text Content (Left Aligned) */}
+        <div className="flex flex-row items-start gap-5 w-full max-w-4xl">
+          {/* Accent Line */}
+          <div className="flex flex-col justify-center items-center mt-5">
+            <div className="w-5 h-5 rounded-full bg-violet" />
+            <div className="w-1 sm:h-80 h-40 violet-gradient" />
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="font-black text-white lg:text-[80px] sm:text-[60px] xs:text-[50px] text-[40px] lg:leading-[98px] mt-2"
-          >
-            ABDUR <span className="text-violet">REHMAN</span>
-          </motion.h1>
+          {/* Content */}
+          <div className="flex flex-col gap-2">
+            <motion.p
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-accent font-light sm:text-[20px] text-[16px] lg:text-[24px] tracking-[2px]"
+            >
+              Hello! I&apos;m
+            </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="mt-4 flex flex-col items-center"
-          >
-            <p className="text-secondary font-light lg:text-[20px] sm:text-[18px] text-[14px] tracking-wide mb-3">
-              Cybersecurity Specialist &amp; SOC Operations Engineer
-            </p>
-            <RotatingText />
-          </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="font-black text-white lg:text-[72px] sm:text-[54px] xs:text-[44px] text-[36px] lg:leading-[88px] mt-2"
+            >
+              ABDUR{" "}
+              <span className="text-violet">REHMAN</span>
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
-            className="text-secondary font-light text-[14px] sm:text-[16px] mt-6 max-w-[600px] leading-[30px] opacity-80"
-          >
-            8th-semester BS Cybersecurity student at FAST-NUCES (Expected June 2026).
-            Specializing in SOC operations, security automation, and digital forensics.
-          </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="mt-4"
+            >
+              <p className="text-secondary font-light lg:text-[20px] sm:text-[18px] text-[14px] tracking-wide mb-3">
+                Cybersecurity Specialist &amp; SOC Operations Engineer
+              </p>
+              <RotatingText />
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.0 }}
+              className="text-secondary font-light text-[14px] sm:text-[16px] mt-6 max-w-[520px] leading-[30px] opacity-80"
+            >
+              8th-semester BS Cybersecurity student at FAST-NUCES (Expected June 2026).
+              Specializing in SOC operations, security automation, and digital forensics.
+            </motion.p>
+          </div>
         </div>
 
-        {/* Bottom: 3D Globe (Big at bottom) */}
-        <div className="w-full flex-1 flex justify-center items-center min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] relative mt-10">
+        {/* Bottom: 3D Globe (Big, Centered at bottom) */}
+        <div className="w-full flex-1 flex justify-center items-center min-h-[300px] sm:min-h-[450px] lg:min-h-[550px] relative mt-10">
           <div className="absolute inset-0 cursor-grab active:cursor-grabbing w-full h-full overflow-hidden flex justify-center items-center">
             <Canvas
               shadows
@@ -207,6 +217,7 @@ export default function Hero() {
             </Canvas>
           </div>
         </div>
+
       </div>
 
       {/* Scroll Indicator — absolute bottom */}
