@@ -101,109 +101,123 @@ function RotatingText() {
   }, []);
 
   return (
-    <div className="h-[40px] sm:h-[48px] lg:h-[56px] overflow-hidden relative">
+    <div className="h-[40px] sm:h-[48px] lg:h-[56px] overflow-hidden">
       <motion.div
         key={index}
         initial={{ y: 40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: -40, opacity: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="text-accent font-semibold lg:text-[42px] sm:text-[32px] text-[24px] tracking-wide"
+        transition={{ duration: 0.4, ease: "easeOut" }}
       >
-        {specializations[index]}
+        <span
+          className="font-black text-transparent bg-clip-text lg:text-[48px] sm:text-[36px] text-[28px] leading-tight"
+          style={{
+            backgroundImage: "linear-gradient(90deg, #5eead4, #915eff)",
+          }}
+        >
+          {specializations[index]}
+        </span>
       </motion.div>
     </div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   HERO SECTION — Reference-aligned layout
+   HERO SECTION — Balanced Layout with 3D Globe
    ═══════════════════════════════════════════════════════════ */
 
 export default function Hero() {
   return (
     <section
       id="about"
-      className="relative w-full h-screen mx-auto overflow-hidden bg-hero-bg"
+      className="relative w-full min-h-screen mx-auto overflow-hidden bg-hero-bg flex items-start"
     >
-      {/* Text Content — z-10 above canvas */}
-      <div className="absolute inset-0 top-[120px] max-w-7xl mx-auto px-10 sm:px-16 md:px-24 lg:px-32 flex flex-row items-start gap-5 z-10">
-        {/* Accent Line */}
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-violet" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
+      {/* Container: Stacked layout with text on left, globe centered at bottom */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 pt-[120px] pb-10 flex flex-col justify-start gap-10 w-full z-10 min-h-screen">
+        
+        {/* Top: Accent Line + Text Content (Left Aligned) */}
+        <div className="flex flex-row items-start gap-5 w-full max-w-4xl">
+          {/* Accent Line */}
+          <div className="flex flex-col justify-center items-center mt-5">
+            <div className="w-5 h-5 rounded-full bg-violet" />
+            <div className="w-1 sm:h-80 h-40 violet-gradient" />
+          </div>
+
+          {/* Content */}
+          <div className="flex flex-col gap-2">
+            <motion.p
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-accent font-light sm:text-[20px] text-[16px] lg:text-[24px] tracking-[2px]"
+            >
+              Hello! I&apos;m
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="font-black text-white lg:text-[72px] sm:text-[54px] xs:text-[44px] text-[36px] lg:leading-[88px] mt-2"
+            >
+              ABDUR{" "}
+              <span className="text-violet">REHMAN</span>
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="mt-4"
+            >
+              <p className="text-secondary font-light lg:text-[20px] sm:text-[18px] text-[14px] tracking-wide mb-3">
+                Cybersecurity Specialist &amp; SOC Operations Engineer
+              </p>
+              <RotatingText />
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.0 }}
+              className="text-secondary font-light text-[14px] sm:text-[16px] mt-6 max-w-[520px] leading-[30px] opacity-80"
+            >
+              8th-semester BS Cybersecurity student at FAST-NUCES (Expected June 2026).
+              Specializing in SOC operations, security automation, and digital forensics.
+            </motion.p>
+          </div>
         </div>
 
-        {/* Content */}
-        <div className="flex flex-col gap-2">
-          <motion.p
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-accent font-light sm:text-[20px] text-[16px] lg:text-[24px] tracking-[2px]"
-          >
-            Hello! I&apos;m
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="font-black text-white lg:text-[80px] sm:text-[60px] xs:text-[50px] text-[40px] lg:leading-[98px] mt-2"
-          >
-            ABDUR{" "}
-            <span className="text-violet">REHMAN</span>
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="mt-4"
-          >
-            <p className="text-secondary font-light lg:text-[20px] sm:text-[18px] text-[14px] tracking-wide mb-3">
-              Cybersecurity Specialist &amp;
-            </p>
-            <RotatingText />
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
-            className="text-secondary font-light text-[14px] sm:text-[16px] mt-6 max-w-[520px] leading-[30px] opacity-80"
-          >
-            8th-semester BS Cybersecurity student at FAST-NUCES (Expected June 2026).
-            Specializing in SOC operations, security automation, and digital forensics.
-          </motion.p>
+        {/* Bottom: 3D Globe (Big, Centered at bottom) */}
+        <div className="w-full flex-1 flex justify-center items-center min-h-[300px] sm:min-h-[450px] lg:min-h-[550px] relative mt-10">
+          <div className="absolute inset-0 cursor-grab active:cursor-grabbing w-full h-full overflow-hidden flex justify-center items-center">
+            <Canvas
+              shadows
+              dpr={[1, 2]}
+              camera={{ position: [20, 3, 5], fov: 25 }}
+              gl={{ preserveDrawingBuffer: true }}
+              style={{ width: "100%", height: "100%", maxWidth: "800px", maxHeight: "800px" }}
+            >
+              <Suspense fallback={null}>
+                <ambientLight intensity={0.3} />
+                <directionalLight position={[10, 10, 5]} intensity={1.5} color="#ffffff" />
+                <directionalLight position={[-10, -10, -5]} intensity={0.8} color="#915eff" />
+                <pointLight position={[0, 0, 0]} intensity={0.5} color="#5eead4" />
+                <OrbitControls
+                  enableZoom={false}
+                  maxPolarAngle={Math.PI / 2}
+                  minPolarAngle={Math.PI / 2}
+                  autoRotate
+                  autoRotateSpeed={1.5}
+                />
+                <FloatingIcosahedron />
+                <Particles />
+              </Suspense>
+              <Preload all />
+            </Canvas>
+          </div>
         </div>
-      </div>
 
-      {/* 3D Canvas — z-0 behind text */}
-      <div className="absolute inset-0 z-0 cursor-grab active:cursor-grabbing">
-        <Canvas
-          shadows
-          dpr={[1, 2]}
-          camera={{ position: [20, 3, 5], fov: 25 }}
-          gl={{ preserveDrawingBuffer: true }}
-        >
-          <Suspense fallback={null}>
-            <ambientLight intensity={0.3} />
-            <directionalLight position={[10, 10, 5]} intensity={1.5} color="#ffffff" />
-            <directionalLight position={[-10, -10, -5]} intensity={0.8} color="#915eff" />
-            <pointLight position={[0, 0, 0]} intensity={0.5} color="#5eead4" />
-            <OrbitControls
-              enableZoom={false}
-              maxPolarAngle={Math.PI / 2}
-              minPolarAngle={Math.PI / 2}
-              autoRotate
-              autoRotateSpeed={1.5}
-            />
-            <FloatingIcosahedron />
-            <Particles />
-          </Suspense>
-          <Preload all />
-        </Canvas>
       </div>
 
       {/* Scroll Indicator — absolute bottom */}

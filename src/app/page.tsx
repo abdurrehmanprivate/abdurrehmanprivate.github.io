@@ -25,7 +25,7 @@ export default function Home() {
         <Projects />
 
         {/* Contact */}
-        <section id="contact" className="py-20">
+        <section id="contact" className="pb-20 pt-4">
           <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
             <h2 className="text-white font-black md:text-[40px] sm:text-[34px] xs:text-[28px] text-[24px]">
               Get In <span className="teal-gradient">Touch.</span>
