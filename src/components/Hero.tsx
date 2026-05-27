@@ -130,7 +130,8 @@ export default function Hero() {
   return (
     <section
       id="about"
-      className="relative w-full min-h-screen mx-auto overflow-hidden bg-hero-bg pt-32 sm:pt-40"
+      className="relative w-full min-h-screen mx-auto overflow-hidden bg-hero-bg"
+      style={{ paddingTop: '120px' }}
     >
       {/* Container: Stacked layout with text on left, globe centered at bottom */}
       <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 pb-10 flex flex-col justify-start gap-10 w-full z-10 h-full">
