@@ -172,7 +172,7 @@ export default function SemesterProjects() {
       {/* Grid */}
       <section className="custom-section-padding" style={{ paddingTop: "0" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="mt-16 flex flex-wrap justify-center gap-8">
+          <div className="mt-20 flex flex-wrap justify-center gap-8">
             {academicProjects.map((project, index) => (
               <motion.div
                 key={project.title}
@@ -268,13 +268,6 @@ export default function SemesterProjects() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="text-center py-10 border-t border-white/10 relative z-10 px-6 mt-4 bg-[#050810]">
-        <p className="text-secondary text-sm tracking-widest font-semibold" style={{opacity: 0.8}}>
-          &copy; 2026 Abdur Rehman. System SECURED.
-        </p>
-      </footer>
     </main>
   );
 }

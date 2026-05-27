@@ -25,7 +25,7 @@ export default function Home() {
         <Projects />
 
         {/* Contact */}
-        <section id="contact" className="custom-section-padding">
+        <section id="contact" className="py-20">
           <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
             <h2 className="text-white font-black md:text-[40px] sm:text-[34px] xs:text-[28px] text-[24px]">
               Get In <span className="teal-gradient">Touch.</span>
@@ -43,11 +43,6 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="text-center py-10 border-t border-white/10 px-6 mt-4 relative z-10 bg-[#050810]">
-          <p className="text-secondary text-sm tracking-widest font-semibold" style={{opacity: 0.8}}>
-            &copy; 2026 Abdur Rehman. System SECURED.
-          </p>
-        </footer>
       </div>
     </main>
   );

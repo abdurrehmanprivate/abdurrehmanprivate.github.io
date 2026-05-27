@@ -132,71 +132,61 @@ export default function Hero() {
       id="about"
       className="relative w-full min-h-screen md:h-screen mx-auto overflow-hidden bg-hero-bg flex items-center"
     >
-      {/* Centered Balanced Container */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 py-24 md:py-0 flex flex-col md:flex-row items-center justify-between gap-10 w-full z-10">
+      {/* Centered Content Container */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-16 md:px-24 lg:px-32 pt-[120px] pb-10 flex flex-col items-center justify-start gap-10 w-full z-10 h-full">
         
-        {/* Left Side: Accent Line + Text Content */}
-        <div className="flex flex-row items-start gap-5 w-full md:w-3/5 lg:w-1/2">
-          {/* Accent Line */}
-          <div className="flex flex-col justify-center items-center mt-5">
-            <div className="w-5 h-5 rounded-full bg-violet" />
-            <div className="w-1 sm:h-80 h-40 violet-gradient" />
-          </div>
+        {/* Top: Text Content Centered */}
+        <div className="flex flex-col items-center text-center gap-2 w-full mt-10">
+          <motion.p
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-accent font-light sm:text-[20px] text-[16px] lg:text-[24px] tracking-[2px]"
+          >
+            Hello! I&apos;m
+          </motion.p>
 
-          {/* Content */}
-          <div className="flex flex-col gap-2">
-            <motion.p
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-accent font-light sm:text-[20px] text-[16px] lg:text-[24px] tracking-[2px]"
-            >
-              Hello! I&apos;m
-            </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="font-black text-white lg:text-[80px] sm:text-[60px] xs:text-[50px] text-[40px] lg:leading-[98px] mt-2"
+          >
+            ABDUR <span className="text-violet">REHMAN</span>
+          </motion.h1>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="font-black text-white lg:text-[72px] sm:text-[54px] xs:text-[44px] text-[36px] lg:leading-[88px] mt-2"
-            >
-              ABDUR{" "}
-              <span className="text-violet">REHMAN</span>
-            </motion.h1>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="mt-4 flex flex-col items-center"
+          >
+            <p className="text-secondary font-light lg:text-[20px] sm:text-[18px] text-[14px] tracking-wide mb-3">
+              Cybersecurity Specialist &amp; SOC Operations Engineer
+            </p>
+            <RotatingText />
+          </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
-              className="mt-4"
-            >
-              <p className="text-secondary font-light lg:text-[20px] sm:text-[18px] text-[14px] tracking-wide mb-3">
-                Cybersecurity Specialist &amp; SOC Operations Engineer
-              </p>
-              <RotatingText />
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.0 }}
-              className="text-secondary font-light text-[14px] sm:text-[16px] mt-6 max-w-[520px] leading-[30px] opacity-80"
-            >
-              8th-semester BS Cybersecurity student at FAST-NUCES (Expected June 2026).
-              Specializing in SOC operations, security automation, and digital forensics.
-            </motion.p>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.0 }}
+            className="text-secondary font-light text-[14px] sm:text-[16px] mt-6 max-w-[600px] leading-[30px] opacity-80"
+          >
+            8th-semester BS Cybersecurity student at FAST-NUCES (Expected June 2026).
+            Specializing in SOC operations, security automation, and digital forensics.
+          </motion.p>
         </div>
 
-        {/* Right Side: 3D Globe — hidden on mobile (<768px), visible on md+ */}
-        <div className="hidden md:flex justify-center items-center w-[300px] h-[300px] lg:w-[420px] lg:h-[420px] max-w-[420px] max-h-[420px] overflow-hidden rounded-full relative bg-transparent border border-white/5 shadow-2xl flex-shrink-0">
-          <div className="absolute inset-0 cursor-grab active:cursor-grabbing w-full h-full overflow-hidden">
+        {/* Bottom: 3D Globe (Big at bottom) */}
+        <div className="w-full flex-1 flex justify-center items-center min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] relative mt-10">
+          <div className="absolute inset-0 cursor-grab active:cursor-grabbing w-full h-full overflow-hidden flex justify-center items-center">
             <Canvas
               shadows
               dpr={[1, 2]}
               camera={{ position: [20, 3, 5], fov: 25 }}
               gl={{ preserveDrawingBuffer: true }}
-              style={{ width: "100%", height: "100%" }}
+              style={{ width: "100%", height: "100%", maxWidth: "800px", maxHeight: "800px" }}
             >
               <Suspense fallback={null}>
                 <ambientLight intensity={0.3} />
@@ -217,7 +207,6 @@ export default function Hero() {
             </Canvas>
           </div>
         </div>
-
       </div>
 
       {/* Scroll Indicator — absolute bottom */}
