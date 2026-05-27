@@ -134,16 +134,16 @@ export default function Certifications() {
           </motion.div>
 
           {/* Certifications Grid */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 w-full grid-equal-heights">
+          <div className="mt-8 flex flex-wrap justify-center gap-7">
             {certifications.map((cert, index) => (
               <motion.div
                 key={cert.title}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
-                className="h-full"
+                className="w-full sm:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] flex flex-col"
               >
-                <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
+                <Tilt options={defaultTiltOptions} style={{ height: "100%", flex: 1, display: "flex", flexDirection: "column" }}>
                   <div
                     className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
                     style={{

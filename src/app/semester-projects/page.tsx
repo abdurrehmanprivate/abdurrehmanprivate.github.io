@@ -162,7 +162,7 @@ export default function SemesterProjects() {
             <h1 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-3">
               Semester Projects<span className="text-accent">.</span>
             </h1>
-            <p className="custom-paragraph-center mt-4">
+            <p className="custom-paragraph-center mt-3">
               A comprehensive repository of cybersecurity systems, cryptographic protocols, Web3 architectures, and forensic utilities engineered throughout my coursework at FAST-NUCES Islamabad.
             </p>
           </motion.div>
@@ -172,16 +172,16 @@ export default function SemesterProjects() {
       {/* Grid */}
       <section className="custom-section-padding" style={{ paddingTop: "0" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 w-full grid-equal-heights">
+          <div className="flex flex-wrap justify-center gap-8">
             {academicProjects.map((project, index) => (
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
-                className="h-full"
+                className="w-full sm:w-[calc(50%-16px)] lg:w-[calc(33.333%-22px)] flex flex-col"
               >
-                <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
+                <Tilt options={defaultTiltOptions} style={{ height: "100%", flex: 1, display: "flex", flexDirection: "column" }}>
                   <div
                     className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
                     style={{

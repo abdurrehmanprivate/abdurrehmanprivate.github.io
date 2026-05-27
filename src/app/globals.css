@@ -332,16 +332,14 @@ a {
 .custom-section-padding {
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
-  padding-top: 3rem !important;
-  padding-bottom: 3rem !important;
+  padding-top: 2rem !important;      /* 32px mobile */
+  padding-bottom: 2rem !important;
 }
 
 @media (min-width: 640px) {
   .custom-section-padding {
     padding-left: 3rem !important;
     padding-right: 3rem !important;
-    padding-top: 3.75rem !important;
-    padding-bottom: 3.75rem !important;
   }
 }
 
@@ -349,6 +347,8 @@ a {
   .custom-section-padding {
     padding-left: 4rem !important;
     padding-right: 4rem !important;
+    padding-top: 3rem !important;    /* 48px tablet */
+    padding-bottom: 3rem !important;
   }
 }
 
@@ -356,6 +356,8 @@ a {
   .custom-section-padding {
     padding-left: 5rem !important;
     padding-right: 5rem !important;
+    padding-top: 5rem !important;    /* 80px desktop */
+    padding-bottom: 5rem !important;
   }
 }
 

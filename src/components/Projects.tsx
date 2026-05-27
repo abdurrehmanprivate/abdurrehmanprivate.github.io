@@ -68,12 +68,12 @@ function ProjectCard({
 }) {
   return (
     <motion.div
-      className="h-full"
+      className="w-full sm:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] flex flex-col"
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
     >
-      <Tilt options={defaultTiltOptions} style={{ height: "100%" }}>
+      <Tilt options={defaultTiltOptions} style={{ height: "100%", flex: 1, display: "flex", flexDirection: "column" }}>
         <div
           className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
           style={{
@@ -170,13 +170,13 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 w-full grid-equal-heights">
+        <div className="mt-8 flex flex-wrap justify-center gap-7 w-full">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
 
-        <div className="mt-16 flex justify-center">
+        <div className="mt-10 flex justify-center">
           <Link
             href="/semester-projects"
             className="custom-cta-button shadow-lg"
