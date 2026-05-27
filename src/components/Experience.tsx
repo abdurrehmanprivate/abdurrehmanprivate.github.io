@@ -133,7 +133,7 @@ export default function Experience() {
           </h2>
         </motion.div>
 
-        <div className="mt-6 flex flex-col">
+        <div className="mt-12 flex flex-col">
           <VerticalTimeline lineColor="transparent" animate={false}>
             {experiences.map((experience, index) => (
               <ExperienceCard key={`experience-${index}`} experience={experience} />

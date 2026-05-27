@@ -172,7 +172,7 @@ export default function SemesterProjects() {
       {/* Grid */}
       <section className="custom-section-padding" style={{ paddingTop: "0" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap justify-center gap-8">
+          <div className="mt-14 flex flex-wrap justify-center gap-8">
             {academicProjects.map((project, index) => (
               <motion.div
                 key={project.title}
