@@ -170,7 +170,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="mt-14 flex flex-wrap justify-center gap-7 w-full">
+        <div className="mt-16 flex flex-wrap justify-center gap-7 w-full">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}

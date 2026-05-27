@@ -134,7 +134,7 @@ export default function Certifications() {
           </motion.div>
 
           {/* Certifications Grid */}
-          <div className="mt-14 flex flex-wrap justify-center gap-7">
+          <div className="mt-16 flex flex-wrap justify-center gap-7">
             {certifications.map((cert, index) => (
               <motion.div
                 key={cert.title}
@@ -248,7 +248,7 @@ export default function Certifications() {
             </p>
           </motion.div>
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full mx-auto grid-equal-heights">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full mx-auto grid-equal-heights">
             {achievements.map((ach, index) => (
               <motion.div
                 key={ach.title}

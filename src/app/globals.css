@@ -332,8 +332,8 @@ a {
 .custom-section-padding {
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
-  padding-top: 1.5rem !important;   /* 24px mobile */
-  padding-bottom: 1.5rem !important;
+  padding-top: 0.5rem !important;   /* 8px mobile top */
+  padding-bottom: 2.5rem !important; /* 40px mobile bottom */
 }
 
 @media (min-width: 640px) {
@@ -347,8 +347,8 @@ a {
   .custom-section-padding {
     padding-left: 4rem !important;
     padding-right: 4rem !important;
-    padding-top: 2rem !important;   /* 32px tablet */
-    padding-bottom: 2rem !important;
+    padding-top: 1rem !important;   /* 16px tablet top */
+    padding-bottom: 3.5rem !important; /* 56px tablet bottom */
   }
 }
 
@@ -356,8 +356,8 @@ a {
   .custom-section-padding {
     padding-left: 5rem !important;
     padding-right: 5rem !important;
-    padding-top: 2.5rem !important;  /* 40px desktop */
-    padding-bottom: 2.5rem !important;
+    padding-top: 1.5rem !important;  /* 24px desktop top - drastically reduced */
+    padding-bottom: 4.5rem !important; /* 72px desktop bottom */
   }
 }
 
