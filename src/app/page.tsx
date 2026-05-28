@@ -34,7 +34,7 @@ export default function Home() {
               Open to cybersecurity opportunities, research collaborations, and
               security consulting engagements.
             </p>
-            <div className="flex flex-wrap justify-center items-center gap-4" style={{ marginTop: "24px" }}>
+            <div className="flex flex-wrap justify-center items-center gap-4" style={{ marginTop: "12px" }}>
               {/* GitHub Button (Left) */}
               <a
                 href="https://github.com/abdurrehmanprivate"

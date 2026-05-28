@@ -221,7 +221,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll Indicator — absolute bottom */}
-      <div className="absolute xs:bottom-10 bottom-8 w-full flex justify-center items-center z-10 pointer-events-auto">
+      <div className="absolute xs:bottom-4 bottom-3 w-full flex justify-center items-center z-10 pointer-events-auto">
         <a href="#experience" aria-label="Scroll to experience section">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div
