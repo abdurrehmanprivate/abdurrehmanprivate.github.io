@@ -128,13 +128,13 @@ export default function Certifications() {
             <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
               Certifications<span className="text-accent">.</span>
             </h2>
-            <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
+            <p className="mt-4 mb-10 text-secondary text-[15px] max-w-3xl leading-[30px]">
               Industry-recognized professional certifications, cloud architecture credentials, and specialized digital forensics training.
             </p>
           </motion.div>
 
           {/* Certifications Grid */}
-          <div className="mt-20 flex flex-wrap justify-center gap-7">
+          <div className="mt-6 flex flex-wrap justify-center gap-7">
             {certifications.map((cert, index) => (
               <motion.div
                 key={cert.title}
@@ -212,7 +212,7 @@ export default function Certifications() {
                             href={cert.verificationUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300"
+                            className="mt-6 mb-2 text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300 inline-flex"
                             style={{ position: "relative", zIndex: 30 }}
                           >
                             <span>Verify Credential</span>
@@ -243,12 +243,12 @@ export default function Certifications() {
             <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
               Achievements &amp; Honors<span className="text-accent">.</span>
             </h2>
-            <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
+            <p className="mt-4 mb-10 text-secondary text-[15px] max-w-3xl leading-[30px]">
               Recognitions of excellence and leadership within academic and cybersecurity programs.
             </p>
           </motion.div>
 
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full mx-auto grid-equal-heights">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full mx-auto grid-equal-heights">
             {achievements.map((ach, index) => (
               <motion.div
                 key={ach.title}

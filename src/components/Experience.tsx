@@ -50,7 +50,7 @@ const experiences: ExperienceData[] = [
     title: "Lab Demonstrator / Teaching Assistant",
     company: "FAST-NUCES",
     date: "Aug 2024 – Present",
-    iconBg: "#E6DEDD",
+    iconBg: "#0ea5e9",
     iconLetter: "F",
     points: [
       "Delivered technical lab sessions on TCP/IP, OSI model, VLANs, routing protocols, and network troubleshooting for 50+ students per cohort — reinforcing deep practical knowledge in network infrastructure.",

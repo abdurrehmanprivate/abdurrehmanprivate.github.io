@@ -150,7 +150,7 @@ function ProjectCard({
 
 export default function Projects() {
   return (
-    <section id="projects" className="custom-section-padding">
+    <section id="projects" className="custom-section-padding !pb-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
@@ -170,13 +170,13 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="mt-20 mb-8 flex flex-wrap justify-center gap-7 w-full">
+        <div className="mt-20 mb-16 flex flex-wrap justify-center gap-7 w-full">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
 
-        <div className="mt-20 flex justify-center relative z-20">
+        <div className="mt-4 flex justify-center relative z-20">
           <Link
             href="/semester-projects"
             className="custom-cta-button shadow-lg"
