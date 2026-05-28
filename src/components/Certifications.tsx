@@ -208,16 +208,18 @@ export default function Certifications() {
 
                         {/* Verification Link */}
                         {cert.verificationUrl && (
-                          <a
-                            href={cert.verificationUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-6 mb-2 text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300 inline-flex"
-                            style={{ position: "relative", zIndex: 30 }}
-                          >
-                            <span>Verify Credential</span>
-                            <span>↗</span>
-                          </a>
+                          <div className="w-full flex" style={{ marginTop: "20px" }}>
+                            <a
+                              href={cert.verificationUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300 inline-flex"
+                              style={{ position: "relative", zIndex: 30 }}
+                            >
+                              <span>Verify Credential</span>
+                              <span>↗</span>
+                            </a>
+                          </div>
                         )}
                       </div>
                     </div>
