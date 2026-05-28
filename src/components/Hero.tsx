@@ -23,7 +23,7 @@ function FloatingIcosahedron() {
   return (
     <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.8}>
       <mesh ref={meshRef}>
-        <icosahedronGeometry args={[3.0, 1]} />
+        <icosahedronGeometry args={[3.8, 1]} />
         <meshStandardMaterial
           color="#915eff"
           wireframe
@@ -32,7 +32,7 @@ function FloatingIcosahedron() {
         />
       </mesh>
       <mesh>
-        <sphereGeometry args={[2.0, 32, 32]} />
+        <sphereGeometry args={[2.8, 32, 32]} />
         <meshStandardMaterial
           color="#5eead4"
           transparent
@@ -137,7 +137,7 @@ export default function Hero() {
       <div className="absolute inset-0 w-full h-full flex justify-center items-center z-0 pointer-events-none">
         <div 
           className="w-full h-full max-w-[1100px] max-h-[1100px] flex justify-center items-center pointer-events-auto cursor-grab active:cursor-grabbing"
-          style={{ transform: "translateY(-90px)" }}
+          style={{ transform: "translateY(-50px)" }}
         >
           <Canvas
             shadows
@@ -224,7 +224,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll Indicator — absolute bottom */}
-      <div className="absolute xs:bottom-4 bottom-3 w-full flex justify-center items-center z-10 pointer-events-auto">
+      <div className="absolute xs:bottom-2 bottom-1.5 w-full flex justify-center items-center z-10 pointer-events-auto">
         <a href="#experience" aria-label="Scroll to experience section">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div
