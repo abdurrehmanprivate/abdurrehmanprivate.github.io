@@ -34,7 +34,7 @@ export default function Home() {
               Open to cybersecurity opportunities, research collaborations, and
               security consulting engagements.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center items-center gap-4">
+            <div className="flex flex-wrap justify-center items-center gap-4" style={{ marginTop: "56px" }}>
               {/* Email Me Button */}
               <a
                 href="mailto:abdurrehmanprivate@gmail.com"
