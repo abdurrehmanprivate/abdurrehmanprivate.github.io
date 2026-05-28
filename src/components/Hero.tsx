@@ -23,21 +23,12 @@ function FloatingIcosahedron() {
   return (
     <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.8}>
       <mesh ref={meshRef}>
-        <icosahedronGeometry args={[3.8, 1]} />
+        <icosahedronGeometry args={[4.5, 1]} />
         <meshStandardMaterial
           color="#915eff"
           wireframe
           transparent
           opacity={0.6}
-        />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[2.8, 32, 32]} />
-        <meshStandardMaterial
-          color="#5eead4"
-          transparent
-          opacity={0.04}
-          side={THREE.BackSide}
         />
       </mesh>
     </Float>
@@ -223,7 +214,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll Indicator — absolute bottom */}
-      <div className="absolute bottom-3 w-full flex justify-center items-center z-20 pointer-events-auto">
+      <div className="absolute bottom-0 w-full flex justify-center items-center z-20 pointer-events-auto">
         <a href="#experience" aria-label="Scroll to experience section">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div
