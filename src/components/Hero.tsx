@@ -134,10 +134,9 @@ export default function Hero() {
       style={{ paddingTop: '120px' }}
     >
       {/* 3D Globe Canvas in Background */}
-      <div className="absolute inset-0 w-full flex justify-center items-center z-0 pointer-events-none" style={{ top: 0, bottom: '100px' }}>
+      <div className="absolute inset-0 w-full h-full flex justify-center items-center z-0 pointer-events-none">
         <div 
-          className="w-full h-full max-w-[1100px] flex justify-center items-center pointer-events-auto cursor-grab active:cursor-grabbing"
-          style={{ transform: "translateY(-30px)" }}
+          className="w-full h-full max-w-[1100px] max-h-[1100px] flex justify-center items-center pointer-events-auto cursor-grab active:cursor-grabbing"
         >
           <Canvas
             shadows
@@ -224,7 +223,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll Indicator — absolute bottom */}
-      <div className="absolute bottom-6 w-full flex justify-center items-center z-10 pointer-events-auto">
+      <div className="absolute bottom-3 w-full flex justify-center items-center z-20 pointer-events-auto">
         <a href="#experience" aria-label="Scroll to experience section">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div
