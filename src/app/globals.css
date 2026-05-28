@@ -615,31 +615,31 @@ a {
    BULLETPROOF LAYOUT PADDING OVERRIDES
    ═══════════════════════════════════════════════════════════ */
 
-/* Navbar padding - spacious margins at sides */
+/* Navbar padding - tiny margins at sides */
 nav > div.max-w-7xl {
-  padding-left: 3.5rem !important;
-  padding-right: 3.5rem !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
   max-width: 100% !important;
 }
 
 @media (min-width: 450px) {
   nav > div.max-w-7xl {
-    padding-left: 4.5rem !important;
-    padding-right: 4.5rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
   }
 }
 
 @media (min-width: 768px) {
   nav > div.max-w-7xl {
-    padding-left: 6.5rem !important;
-    padding-right: 6.5rem !important;
+    padding-left: 1.75rem !important;
+    padding-right: 1.75rem !important;
   }
 }
 
 @media (min-width: 1024px) {
   nav > div.max-w-7xl {
-    padding-left: 9rem !important;
-    padding-right: 9rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
   }
 }
 
