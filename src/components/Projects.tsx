@@ -163,7 +163,7 @@ export default function Projects() {
           <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
             Projects<span className="text-accent">.</span>
           </h2>
-          <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]">
+          <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]" style={{ marginBottom: "48px" }}>
             Each project represents a real-world challenge in cybersecurity
             operations — from building autonomous threat reasoning systems to
             deploying enterprise SIEM infrastructure.
@@ -176,7 +176,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="mt-4 flex justify-center relative z-20">
+        <div className="flex justify-center relative z-20" style={{ marginTop: "48px" }}>
           <Link
             href="/semester-projects"
             className="custom-cta-button shadow-lg"

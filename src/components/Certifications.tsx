@@ -128,7 +128,7 @@ export default function Certifications() {
             <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
               Certifications<span className="text-accent">.</span>
             </h2>
-            <p className="mt-4 mb-10 text-secondary text-[15px] max-w-3xl leading-[30px]">
+            <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]" style={{ marginBottom: "48px" }}>
               Industry-recognized professional certifications, cloud architecture credentials, and specialized digital forensics training.
             </p>
           </motion.div>
@@ -243,7 +243,7 @@ export default function Certifications() {
             <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
               Achievements &amp; Honors<span className="text-accent">.</span>
             </h2>
-            <p className="mt-4 mb-10 text-secondary text-[15px] max-w-3xl leading-[30px]">
+            <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]" style={{ marginBottom: "48px" }}>
               Recognitions of excellence and leadership within academic and cybersecurity programs.
             </p>
           </motion.div>
