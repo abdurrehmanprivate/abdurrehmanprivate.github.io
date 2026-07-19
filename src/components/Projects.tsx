@@ -15,6 +15,7 @@ interface ProjectData {
   tags: string[];
   accentColor: string;
   icon: string;
+  githubUrl?: string;
 }
 
 const projects: ProjectData[] = [
@@ -22,7 +23,7 @@ const projects: ProjectData[] = [
     title: "SOCentriq",
     subtitle: "Agentic AI SOC",
     description:
-      "Architected a distributed hybrid-cloud SOC running Wazuh SIEM, MISP, Zeek, and LLaMA 3.1. Developed an 8-layer Logstash pipeline that ingests real-time network telemetry, expanding raw event fields from ~15 to 160+ enriched attributes including GeoIP and STIX 2.1 IOCs, achieving a sub-5-minute MTTD.",
+      "Architected a distributed hybrid-cloud SOC running Wazuh SIEM, MISP, Zeek, and LLaMA 3.1 (completed as a formal Final Year Project in partnership with SnSkies, with supervisor verification completed). Developed an 8-layer Logstash pipeline that ingests real-time network telemetry, expanding raw event fields from ~15 to 160+ enriched attributes including GeoIP and STIX 2.1 IOCs, achieving a sub-5-minute MTTD.",
     tags: ["LLaMA 3.1", "Wazuh SIEM", "Logstash", "MISP", "Zeek", "STIX 2.1"],
     accentColor: "#5eead4",
     icon: "🛡️",
@@ -45,6 +46,16 @@ const projects: ProjectData[] = [
     accentColor: "#14b8a6",
     icon: "🔍",
   },
+  {
+    title: "De-Pwned",
+    subtitle: "Blockchain Security",
+    description:
+      "Built a decentralized credential breach registry on Ethereum using Solidity smart contracts, Web3.py, and React 18 with Ethers.js v6, enabling tamper-proof, verifiable breach record tracking without centralized data custody.",
+    tags: ["Solidity", "Ethereum", "Web3.py", "React", "Ethers.js"],
+    accentColor: "#a855f7",
+    icon: "🔗",
+    githubUrl: "https://github.com/abdurrehmanprivate/de-pwned-registry",
+  },
 ];
 
 /* ═══════════════════════════════════════════════════════════
@@ -57,6 +68,7 @@ const defaultTiltOptions = {
   speed: 450,
   glare: true,
   "max-glare": 0.15,
+  "max-glare-overlay": 0.1,
 };
 
 function ProjectCard({
@@ -90,52 +102,72 @@ function ProjectCard({
 
           {/* Card Content */}
           <div className="custom-card-container main-project-card w-full">
-            {/* Header */}
-            <div className="flex items-start justify-between">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="text-3xl">{project.icon}</span>
-                  <div
-                    className="px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase"
-                    style={{
-                      background: `${project.accentColor}15`,
-                      color: project.accentColor,
-                      border: `1px solid ${project.accentColor}30`,
-                    }}
-                  >
-                    {project.subtitle}
+            <div>
+              {/* Header */}
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl">{project.icon}</span>
+                    <div
+                      className="px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase"
+                      style={{
+                        background: `${project.accentColor}15`,
+                        color: project.accentColor,
+                        border: `1px solid ${project.accentColor}30`,
+                      }}
+                    >
+                      {project.subtitle}
+                    </div>
                   </div>
+                  <h3 className="custom-card-title">{project.title}</h3>
                 </div>
-                <h3 className="custom-card-title">{project.title}</h3>
+
+                {/* Card Number */}
+                <span
+                  className="text-[48px] font-black opacity-10 leading-none"
+                  style={{ color: project.accentColor }}
+                >
+                  0{index + 1}
+                </span>
               </div>
 
-              {/* Card Number */}
-              <span
-                className="text-[48px] font-black opacity-10 leading-none"
-                style={{ color: project.accentColor }}
-              >
-                0{index + 1}
-              </span>
+              {/* Description */}
+              <p className="custom-card-description">{project.description}</p>
             </div>
 
-            {/* Description */}
-            <p className="custom-card-description">{project.description}</p>
+            <div>
+              {/* Tech Tags */}
+              <div className="custom-tags-container">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="custom-tag-badge"
+                    style={{
+                      background: `${project.accentColor}10`,
+                      color: project.accentColor,
+                      border: `1px solid ${project.accentColor}15`,
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
 
-            {/* Tech Tags */}
-            <div className="custom-tags-container">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="custom-tag-badge"
-                  style={{
-                    background: `${project.accentColor}10`,
-                    color: project.accentColor,
-                    border: `1px solid ${project.accentColor}15`,
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
+              {/* GitHub Link */}
+              {project.githubUrl && (
+                <div className="w-full flex" style={{ marginTop: "16px" }}>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300 inline-flex"
+                    style={{ position: "relative", zIndex: 30 }}
+                  >
+                    <span>View Code</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -165,7 +197,7 @@ export default function Projects() {
           </h2>
           <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]" style={{ marginBottom: "48px" }}>
             Each project represents a real-world challenge in cybersecurity
-            operations — from building autonomous threat reasoning systems to
+            operations, from building autonomous threat reasoning systems to
             deploying enterprise SIEM infrastructure.
           </p>
         </motion.div>

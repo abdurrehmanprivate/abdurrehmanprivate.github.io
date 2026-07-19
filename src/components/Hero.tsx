@@ -206,14 +206,13 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 1.0 }}
               className="text-secondary font-light text-[14px] sm:text-[16px] mt-6 max-w-[520px] leading-[30px] opacity-80"
             >
-              8th-semester BS Cybersecurity student at FAST-NUCES (Expected June 2026).
-              Specializing in SOC operations, security automation, and digital forensics.
+              BS Cybersecurity graduate from FAST-NUCES (graduated June 2026), specializing in SOC operations, security automation, and digital forensics.
             </motion.p>
           </div>
         </div>
       </div>
 
-      {/* Scroll Indicator — absolute bottom */}
+      {/* Scroll Indicator, absolute bottom */}
       <div className="absolute bottom-4 w-full flex justify-center items-center z-20 pointer-events-auto">
         <a href="#experience" aria-label="Scroll to experience section">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">

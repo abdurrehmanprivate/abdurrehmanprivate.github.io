@@ -12,7 +12,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Abdur Rehman | Cybersecurity Portfolio",
   description:
-    "8th-semester BS Cybersecurity student at FAST-NUCES specializing in SOC operations, security automation, and digital forensics. Explore my experience, projects, and technical expertise.",
+    "BS Cybersecurity graduate from FAST-NUCES (graduated June 2026), specializing in SOC operations, security automation, and digital forensics. Explore my experience, projects, and technical expertise.",
   keywords: [
     "Abdur Rehman",
     "Cybersecurity",
