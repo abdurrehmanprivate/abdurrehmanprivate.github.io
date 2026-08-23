@@ -95,7 +95,7 @@ const achievements = [
   {
     title: "Teaching Assistant & Lab Demonstrator",
     organization: "FAST-NUCES Islamabad",
-    date: "Aug 2024 - Present",
+    date: "Aug 2024 - Jun 2026",
     details: "Selected to lead technical lab sessions for Computer Networks, Network Security, Digital Forensics, Ethical Hacking, and Data Structures courses, mentoring 300+ cybersecurity students on enterprise infrastructure.",
     metric: "300+ Students Mentored",
     accentColor: "#5eead4",

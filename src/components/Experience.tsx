@@ -61,7 +61,7 @@ const experiences: ExperienceData[] = [
   {
     title: "Lab Demonstrator / Teaching Assistant",
     company: "FAST-NUCES",
-    date: "Aug 2024 - Present",
+    date: "Aug 2024 - Jun 2026",
     iconBg: "#0ea5e9",
     iconLetter: "F",
     points: [
