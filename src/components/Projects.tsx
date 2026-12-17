@@ -1,222 +1,185 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Tilt } from "react-tilt";
 import Link from "next/link";
+import { projects, type Project } from "@/data/site";
+import { ArrowRight, ArrowUpRight, CheckIcon, GitHubIcon, Reveal, SectionHeader, SpotlightCard } from "./ui";
 
-/* ═══════════════════════════════════════════════════════════
-   PROJECT DATA
-   ═══════════════════════════════════════════════════════════ */
-
-interface ProjectData {
-  title: string;
-  subtitle: string;
-  description: string;
-  tags: string[];
-  accentColor: string;
-  icon: string;
-  githubUrl?: string;
-}
-
-const projects: ProjectData[] = [
-  {
-    title: "SOCentriq",
-    subtitle: "Agentic AI SOC",
-    description:
-      "Architected a distributed hybrid-cloud SOC running Wazuh SIEM, MISP, Zeek, and LLaMA 3.1 (completed as a formal Final Year Project in partnership with SnSkies, with supervisor verification completed). Developed an 8-layer Logstash pipeline that ingests real-time network telemetry, expanding raw event fields from ~15 to 160+ enriched attributes including GeoIP and STIX 2.1 IOCs, achieving a sub-5-minute MTTD.",
-    tags: ["LLaMA 3.1", "Wazuh SIEM", "Logstash", "MISP", "Zeek", "STIX 2.1"],
-    accentColor: "#5eead4",
-    icon: "🛡️",
-  },
-  {
-    title: "Automation Bliss",
-    subtitle: "SOAR Platform",
-    description:
-      "Developed a custom SOAR platform integrating Shuffle with TheHive to automate incident response workflows. Configured Python automation scripts for alert enrichment, MISP threat intelligence lookups, and automated threat containment, significantly reducing MTTR for SOC tasks.",
-    tags: ["Shuffle SOAR", "TheHive", "MISP", "Python", "Incident Response"],
-    accentColor: "#915EFF",
-    icon: "⚡",
-  },
-  {
-    title: "SIEM Stack Deployment",
-    subtitle: "Security Monitoring & Compliance",
-    description:
-      "Deployed a full-scale Wazuh SIEM solution with Logstash integration for centralized log monitoring across hybrid infrastructure. Configured custom detection rules and dashboards, alongside a PostgreSQL-backed evidence tracking system with strict firewall and ACL controls.",
-    tags: ["Wazuh SIEM", "Logstash", "PostgreSQL", "Custom Rules", "Compliance"],
-    accentColor: "#14b8a6",
-    icon: "🔍",
-  },
-  {
-    title: "De-Pwned",
-    subtitle: "Blockchain Security",
-    description:
-      "Built a decentralized credential breach registry on Ethereum using Solidity smart contracts, Web3.py, and React 18 with Ethers.js v6, enabling tamper-proof, verifiable breach record tracking without centralized data custody.",
-    tags: ["Solidity", "Ethereum", "Web3.py", "React", "Ethers.js"],
-    accentColor: "#a855f7",
-    icon: "🔗",
-    githubUrl: "https://github.com/abdurrehmanprivate/de-pwned-registry",
-  },
-];
-
-/* ═══════════════════════════════════════════════════════════
-   PROJECT CARD
-   ═══════════════════════════════════════════════════════════ */
-
-const defaultTiltOptions = {
-  max: 15,
-  scale: 1.02,
-  speed: 450,
-  glare: true,
-  "max-glare": 0.15,
-  "max-glare-overlay": 0.1,
-};
-
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: ProjectData;
-  index: number;
-}) {
+function RepoLink({ url }: { url: string }) {
   return (
-    <motion.div
-      className="w-full sm:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] flex flex-col"
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.15 }}
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative z-10 inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-line-strong text-[12.5px] text-fg/90 hover:border-signal/50 hover:text-signal transition"
     >
-      <Tilt options={defaultTiltOptions} style={{ height: "100%", flex: 1, display: "flex", flexDirection: "column" }}>
-        <div
-          className="relative rounded-2xl p-[1px] overflow-hidden h-full group flex"
-          style={{
-            background: `linear-gradient(135deg, ${project.accentColor}20, transparent 50%, ${project.accentColor}10)`,
-          }}
-        >
-          {/* Hover glow border */}
-          <div
-            className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-            style={{
-              background: `linear-gradient(135deg, ${project.accentColor}40, transparent 40%, transparent 60%, ${project.accentColor}30)`,
-            }}
-          />
-
-          {/* Card Content */}
-          <div className="custom-card-container main-project-card w-full">
-            <div>
-              {/* Header */}
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl">{project.icon}</span>
-                    <div
-                      className="px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase"
-                      style={{
-                        background: `${project.accentColor}15`,
-                        color: project.accentColor,
-                        border: `1px solid ${project.accentColor}30`,
-                      }}
-                    >
-                      {project.subtitle}
-                    </div>
-                  </div>
-                  <h3 className="custom-card-title">{project.title}</h3>
-                </div>
-
-                {/* Card Number */}
-                <span
-                  className="text-[48px] font-black opacity-10 leading-none"
-                  style={{ color: project.accentColor }}
-                >
-                  0{index + 1}
-                </span>
-              </div>
-
-              {/* Description */}
-              <p className="custom-card-description">{project.description}</p>
-            </div>
-
-            <div>
-              {/* Tech Tags */}
-              <div className="custom-tags-container">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="custom-tag-badge"
-                    style={{
-                      background: `${project.accentColor}10`,
-                      color: project.accentColor,
-                      border: `1px solid ${project.accentColor}15`,
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* GitHub Link */}
-              {project.githubUrl && (
-                <div className="w-full flex" style={{ marginTop: "16px" }}>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[12px] font-semibold tracking-wider uppercase text-accent hover:underline flex items-center gap-1.5 transition-colors duration-300 inline-flex"
-                    style={{ position: "relative", zIndex: 30 }}
-                  >
-                    <span>View Code</span>
-                    <span>↗</span>
-                  </a>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </Tilt>
-    </motion.div>
+      <GitHubIcon className="w-3.5 h-3.5" /> Source <ArrowUpRight className="w-3.5 h-3.5" />
+    </a>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════
-   PROJECTS SECTION
-   ═══════════════════════════════════════════════════════════ */
+function Pipeline({ steps }: { steps: string[] }) {
+  return (
+    <div className="mt-7 rounded-xl border border-line bg-black/30 p-4 font-mono text-[11px]">
+      <div className="text-dim mb-3">{"// data flow"}</div>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0">
+        {steps.map((s, i) => (
+          <div key={s} className="flex sm:flex-1 items-center">
+            <div className="flex-1 sm:flex-none rounded-lg border border-signal/25 bg-signal/[0.06] px-3 py-2 text-signal-2 whitespace-nowrap">
+              <span className="text-dim mr-1.5">{String(i + 1).padStart(2, "0")}</span>
+              {s}
+            </div>
+            {i < steps.length - 1 && (
+              <div className="hidden sm:block relative flex-1 h-px mx-2 bg-line-strong overflow-hidden">
+                <span className="absolute inset-y-0 w-6 bg-linear-to-r from-transparent via-signal to-transparent animate-[flow_2.2s_linear_infinite]" style={{ animationDelay: `${i * 0.4}s` }} />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FeaturedCard({ p }: { p: Project }) {
+  return (
+    <SpotlightCard className="p-7 md:p-9 w-full flex flex-col">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="eyebrow">{p.kicker}</p>
+          <h3 className="mt-3 text-3xl md:text-4xl font-semibold tracking-[-0.03em]">{p.title}</h3>
+        </div>
+        {p.githubUrl && <RepoLink url={p.githubUrl} />}
+      </div>
+      <p className="mt-5 text-fg/75 leading-relaxed max-w-2xl">{p.description}</p>
+
+      {p.highlights && (
+        <ul className="mt-6 grid sm:grid-cols-2 gap-3">
+          {p.highlights.map((h) => (
+            <li key={h} className="flex gap-2.5 text-[13.5px] leading-relaxed text-fg/80">
+              <CheckIcon className="w-4 h-4 mt-0.5 shrink-0 text-signal" />
+              {h}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {p.pipeline && <Pipeline steps={p.pipeline} />}
+
+      <div className="mt-auto pt-7 flex flex-wrap items-center gap-2">
+        {p.tags.map((t) => (
+          <span key={t} className="chip">{t}</span>
+        ))}
+        {p.note && (
+          <span className="chip !text-signal !border-signal/30 ml-auto">
+            <CheckIcon className="w-3 h-3" /> {p.note}
+          </span>
+        )}
+      </div>
+    </SpotlightCard>
+  );
+}
+
+function ProjectCard({ p, i, wide }: { p: Project; i: number; wide?: boolean }) {
+  if (wide) {
+    return (
+      <SpotlightCard className="p-7 md:p-8 w-full grid lg:grid-cols-[1fr_1.4fr] gap-6 lg:gap-12 items-start">
+        <div>
+          <div className="flex items-center gap-3">
+            <p className="eyebrow">{p.kicker}</p>
+            <span className="font-mono text-[11px] text-dim">{String(i + 2).padStart(2, "0")}</span>
+          </div>
+          <h3 className="mt-3 text-2xl md:text-3xl font-semibold tracking-tight">{p.title}</h3>
+          {p.githubUrl && (
+            <div className="mt-5">
+              <RepoLink url={p.githubUrl} />
+            </div>
+          )}
+        </div>
+        <div>
+          <p className="text-[14.5px] text-fg/70 leading-relaxed">{p.description}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {p.tags.map((t) => (
+              <span key={t} className="chip">{t}</span>
+            ))}
+          </div>
+        </div>
+      </SpotlightCard>
+    );
+  }
+  return (
+    <SpotlightCard className="p-7 flex flex-col h-full w-full">
+      <div className="flex items-start justify-between gap-3">
+        <p className="eyebrow">{p.kicker}</p>
+        <span className="font-mono text-[11px] text-dim">{String(i + 2).padStart(2, "0")}</span>
+      </div>
+      <h3 className="mt-3 text-2xl font-semibold tracking-tight">{p.title}</h3>
+      <p className="mt-3 text-[14.5px] text-fg/70 leading-relaxed">{p.description}</p>
+      <div className="mt-auto pt-6 flex flex-wrap gap-2">
+        {p.tags.map((t) => (
+          <span key={t} className="chip">{t}</span>
+        ))}
+      </div>
+      {p.githubUrl && (
+        <div className="mt-5">
+          <RepoLink url={p.githubUrl} />
+        </div>
+      )}
+    </SpotlightCard>
+  );
+}
 
 export default function Projects() {
-  return (
-    <section id="projects" className="custom-section-padding !pb-6">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="sm:text-[18px] text-[14px] text-secondary uppercase tracking-wider">
-            My work
-          </p>
-          <h2 className="text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2">
-            Projects<span className="text-accent">.</span>
-          </h2>
-          <p className="mt-4 text-secondary text-[15px] max-w-3xl leading-[30px]" style={{ marginBottom: "48px" }}>
-            Each project represents a real-world challenge in cybersecurity
-            operations, from building autonomous threat reasoning systems to
-            deploying enterprise SIEM infrastructure.
-          </p>
-        </motion.div>
+  const featured = projects.find((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
 
-        <div className="mt-20 mb-16 flex flex-wrap justify-center gap-7 w-full">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+  return (
+    <section id="projects" className="section">
+      <div className="container-x">
+        <SectionHeader
+          index="02"
+          eyebrow="Selected work"
+          title={
+            <>
+              Systems that <span className="text-gradient">detect, enrich</span>
+              <br className="hidden sm:block" /> and respond.
+            </>
+          }
+          lede="Real-world SOC problems, from an autonomous AI-driven SOC to SOAR playbooks and tamper-proof breach intelligence."
+        />
+
+        <div className="grid lg:grid-cols-3 gap-5">
+          {featured && (
+            <Reveal className="lg:col-span-2 lg:row-span-2 flex">
+              <FeaturedCard p={featured} />
+            </Reveal>
+          )}
+          {rest.map((p, i) => (
+            <Reveal
+              key={p.title}
+              delay={0.08 * (i + 1)}
+              className={`flex ${i === rest.length - 1 && rest.length % 2 === 1 ? "lg:col-span-3" : ""}`}
+            >
+              <ProjectCard p={p} i={i} wide={i === rest.length - 1 && rest.length % 2 === 1} />
+            </Reveal>
           ))}
         </div>
 
-        <div className="flex justify-center relative z-20" style={{ marginTop: "48px" }}>
+        <Reveal className="mt-10">
           <Link
             href="/semester-projects"
-            className="custom-cta-button shadow-lg"
+            className="group panel flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 md:px-8 hover:border-signal/40 transition-colors"
           >
-            <span>Explore Academic &amp; Coursework Projects</span>
-            <span className="text-[16px]">→</span>
+            <div>
+              <p className="eyebrow">Academic archive</p>
+              <p className="mt-2 text-lg md:text-xl font-medium">
+                7 more semester projects: secure e-voting, malware ML, SSD forensics, IoT edge security…
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 text-signal font-medium shrink-0">
+              Explore coursework <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </span>
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

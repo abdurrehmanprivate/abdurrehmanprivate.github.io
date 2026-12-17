@@ -1,127 +1,142 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { navLinks, profile } from "@/data/site";
+import { OPEN_PALETTE_EVENT } from "./CommandPalette";
 
-const navLinks = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "certifications", label: "Certifications" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
-];
-
-export default function Navbar() {
+export default function Navbar({ variant = "home" }: { variant?: "home" | "page" }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const isMac = useSyncExternalStore(
+    () => () => {},
+    () => /Mac|iPhone|iPad/.test(navigator.platform),
+    () => true,
+  );
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const sections = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <nav
-      id="navbar"
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-        scrolled
-          ? "glassmorphism shadow-lg border-b border-accent/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="flex items-center gap-2 group"
-        >
-          <div
-            className="w-10 h-10 rounded-lg flex items-center justify-center text-lg font-bold transition-all duration-300 group-hover:scale-110"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(145, 94, 255, 0.3), rgba(94, 234, 212, 0.3))",
-              border: "1px solid rgba(94, 234, 212, 0.2)",
-              color: "#5eead4",
-            }}
-          >
-            AR
-          </div>
-          <span className="text-white font-semibold text-lg hidden sm:block">
-            Abdur Rehman
-          </span>
-        </a>
+  const href = (id: string) => (variant === "home" ? `#${id}` : `/#${id}`);
+  const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
 
-        {/* Desktop Links */}
-        <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.id}>
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-4 pt-3">
+      <nav
+        className={`mx-auto max-w-[1200px] flex items-center justify-between h-14 pl-3 pr-2 rounded-2xl border transition-all duration-500 ${
+          scrolled || open
+            ? "bg-ink-2/75 backdrop-blur-xl border-line-strong shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]"
+            : "bg-transparent border-transparent"
+        }`}
+        aria-label="Primary"
+      >
+        <Link href={variant === "home" ? "#top" : "/"} className="flex items-center gap-2.5 group" aria-label="Home">
+          <span className="relative w-8 h-8 grid place-items-center rounded-lg border border-signal/30 bg-signal/10 font-mono text-[12px] font-semibold text-signal transition group-hover:bg-signal/20">
+            AR
+          </span>
+          <span className="hidden sm:block font-medium tracking-tight">{profile.name}</span>
+        </Link>
+
+        <ul className="hidden md:flex items-center gap-1">
+          {navLinks.map((l) => (
+            <li key={l.id}>
               <a
-                href={`#${link.id}`}
-                className="text-secondary hover:text-accent transition-colors duration-300 text-sm font-medium tracking-wide uppercase"
+                href={href(l.id)}
+                className={`relative px-3.5 h-9 inline-flex items-center rounded-lg text-[13.5px] transition-colors ${
+                  active === l.id ? "text-fg" : "text-muted hover:text-fg"
+                }`}
               >
-                {link.label}
+                {active === l.id && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-lg bg-white/[0.06] border border-line"
+                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                  />
+                )}
+                <span className="relative">{l.label}</span>
               </a>
             </li>
           ))}
         </ul>
 
-        {/* Mobile Hamburger */}
-        <button
-          id="mobile-menu-toggle"
-          className="md:hidden flex flex-col gap-1.5 p-2 z-50"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle navigation menu"
-        >
-          <motion.span
-            animate={mobileOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-            className="block w-6 h-0.5 bg-accent"
-          />
-          <motion.span
-            animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-            className="block w-6 h-0.5 bg-accent"
-          />
-          <motion.span
-            animate={
-              mobileOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }
-            }
-            className="block w-6 h-0.5 bg-accent"
-          />
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden glassmorphism absolute top-full left-0 w-full border-t border-accent/8"
+        <div className="flex items-center gap-2">
+          <button
+            onClick={openPalette}
+            className="hidden sm:inline-flex items-center gap-2 h-9 pl-3 pr-2 rounded-lg border border-line-strong bg-white/[0.03] text-[12.5px] text-muted hover:text-fg hover:border-signal/40 transition"
+            aria-label="Open command palette"
           >
-            <ul className="flex flex-col items-center gap-6 py-8">
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    className="text-secondary hover:text-accent transition-colors duration-300 text-base font-medium tracking-wide uppercase"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            Search
+            <span className="kbd">{isMac ? "⌘" : "Ctrl"} K</span>
+          </button>
+          <a href={href("contact")} className="hidden md:inline-flex btn btn-primary !h-9 !px-3.5 !text-[13px] !rounded-lg">
+            Let&apos;s talk
+          </a>
+          <button
+            className="md:hidden w-10 h-10 grid place-items-center rounded-lg text-fg"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            <span className="relative w-5 h-3">
+              <span className={`absolute left-0 w-5 h-[1.5px] bg-current transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 w-5 h-[1.5px] bg-current transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden mx-auto max-w-[1200px] mt-2 panel bg-ink-2/[0.97] p-2 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.9)]"
+          >
+            {navLinks.map((l) => (
+              <a
+                key={l.id}
+                href={href(l.id)}
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-between px-4 h-12 rounded-xl text-fg/90 hover:bg-white/5"
+              >
+                {l.label}
+                <span className="font-mono text-[11px] text-dim">#{l.id}</span>
+              </a>
+            ))}
+            <button
+              onClick={() => {
+                setOpen(false);
+                openPalette();
+              }}
+              className="w-full flex items-center justify-between px-4 h-12 rounded-xl text-muted hover:bg-white/5"
+            >
+              Search & commands <span className="kbd">⌘K</span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 }

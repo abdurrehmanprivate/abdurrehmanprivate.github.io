@@ -1,38 +1,76 @@
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { profile } from "@/data/site";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+
+const description =
+  "Abdur Rehman: SOC Analyst and security engineer. BS Cybersecurity graduate from FAST-NUCES (June 2026) working on SIEM engineering, detection pipelines, SOAR automation and digital forensics.";
 
 export const metadata: Metadata = {
-  title: "Abdur Rehman | Cybersecurity Portfolio",
-  description:
-    "BS Cybersecurity graduate from FAST-NUCES (graduated June 2026), specializing in SOC operations, security automation, and digital forensics. Explore my experience, projects, and technical expertise.",
+  metadataBase: new URL(profile.site),
+  title: {
+    default: "Abdur Rehman | SOC Analyst & Security Engineer",
+    template: "%s | Abdur Rehman",
+  },
+  description,
   keywords: [
     "Abdur Rehman",
+    "SOC Analyst",
     "Cybersecurity",
-    "SOC",
+    "Detection Engineering",
+    "SIEM",
+    "Wazuh",
+    "SOAR",
+    "Digital Forensics",
     "FAST-NUCES",
     "Portfolio",
-    "Security Automation",
-    "Digital Forensics",
   ],
-  authors: [{ name: "Abdur Rehman" }],
+  authors: [{ name: profile.name, url: profile.site }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: profile.site,
+    title: "Abdur Rehman | SOC Analyst & Security Engineer",
+    description,
+    siteName: "Abdur Rehman",
+  },
+  twitter: {
+    card: "summary",
+    title: "Abdur Rehman | SOC Analyst & Security Engineer",
+    description,
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#05070a",
+  colorScheme: "dark",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: profile.site,
+  jobTitle: profile.role,
+  alumniOf: "FAST-NUCES Islamabad",
+  sameAs: [profile.github, profile.linkedin],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${poppins.variable} antialiased`}>
-      <body className="flex flex-col bg-hero-bg text-white">{children}</body>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen antialiased">
+        <div className="backdrop" aria-hidden />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
