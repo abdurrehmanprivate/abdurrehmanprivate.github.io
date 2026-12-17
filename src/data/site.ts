@@ -6,7 +6,6 @@
 export const profile = {
   name: "Abdur Rehman",
   role: "SOC Analyst & Security Engineer",
-  current: { title: "SOC Analyst Intern", org: "LMKR" },
   location: "Islamabad, Pakistan",
   email: "abdurrehmanprivate@gmail.com",
   github: "https://github.com/abdurrehmanprivate",
@@ -35,7 +34,6 @@ export interface Experience {
   title: string;
   company: string;
   date: string;
-  current?: boolean;
   points: string[];
   tags: string[];
 }
@@ -44,12 +42,11 @@ export const experiences: Experience[] = [
   {
     title: "SOC Analyst Intern",
     company: "LMKR (Halliburton-affiliated)",
-    date: "Jul 2026 - Present",
-    current: true,
+    date: "Jul 2026 - Aug 2026",
     points: [
-      "Monitoring and triaging security alerts as part of the SOC team at LMKR, a Halliburton-affiliated technology company.",
-      "Applying SIEM-based analysis, incident documentation, and escalation workflows in a live enterprise security operations environment.",
-      "Building on prior SOC and red teaming experience to support detection and response operations.",
+      "Monitored and triaged security alerts as part of the SOC team at LMKR, a Halliburton-affiliated technology company.",
+      "Applied SIEM-based analysis, incident documentation, and escalation workflows in a live enterprise security operations environment.",
+      "Built on prior SOC and red teaming experience to support detection and response operations.",
     ],
     tags: ["SIEM", "Alert Triage", "Incident Response"],
   },

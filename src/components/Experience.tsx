@@ -28,16 +28,11 @@ export default function Experience() {
             <li key={e.title + e.company} className="relative grid md:grid-cols-[220px_1fr] gap-x-10 pb-12 last:pb-0">
               <Reveal delay={i * 0.05} className="pl-8 md:pl-0 md:pt-1">
                 <div className="font-mono text-[12px] text-muted">{e.date}</div>
-                {e.current && (
-                  <div className="mt-2 inline-flex items-center gap-2 text-[11px] font-mono text-signal">
-                    <span className="live-dot !w-1.5 !h-1.5" /> current
-                  </div>
-                )}
               </Reveal>
 
               <span
                 className={`absolute left-0 md:left-[220px] top-1.5 w-[15px] h-[15px] rounded-full border-2 ${
-                  e.current ? "border-signal bg-signal/30" : "border-line-strong bg-ink"
+                  i === 0 ? "border-signal bg-signal/30" : "border-line-strong bg-ink"
                 }`}
                 aria-hidden
               />

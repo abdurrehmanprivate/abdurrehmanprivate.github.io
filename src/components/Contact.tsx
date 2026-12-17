@@ -43,7 +43,7 @@ export default function Contact() {
               <span className="text-gradient">something together.</span>
             </h2>
             <p className="mt-6 text-muted text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-              Open to SOC and detection engineering roles, research collaborations and security consulting.
+              Happy to talk detection engineering, research collaborations or security consulting.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">

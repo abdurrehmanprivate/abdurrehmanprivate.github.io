@@ -14,7 +14,7 @@ const ThreatGlobe = dynamic(() => import("./ThreatGlobe"), {
 /* ── Terminal ─────────────────────────────────────────────── */
 
 const SCRIPT: { cmd: string; out: string[] }[] = [
-  { cmd: "whoami", out: ["abdur-rehman  ·  SOC Analyst Intern @ LMKR"] },
+  { cmd: "whoami", out: ["abdur-rehman  ·  soc analyst & security engineer"] },
   { cmd: "cat focus.txt", out: ["detection engineering · SIEM · SOAR · DFIR"] },
   { cmd: "grep -c alert triage.log", out: ["triaged, enriched, escalated: ok"] },
 ];
@@ -142,7 +142,7 @@ export default function Hero() {
           <motion.div {...rise(0.05)} className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-white/[0.03] pl-3 pr-4 h-8 text-[12.5px]">
             <span className="live-dot" />
             <span className="text-muted">
-              On shift: <span className="text-fg">{profile.current.title}</span> @ {profile.current.org}
+              <span className="text-fg">BS Cybersecurity</span> · FAST-NUCES &apos;26 · {profile.location}
             </span>
           </motion.div>
 
